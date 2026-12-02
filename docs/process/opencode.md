@@ -18,6 +18,8 @@ GitHub Copilot was tried and removed 2026-11-25 (never ran: assignment needs a U
 | `review` | no | first-pass review of named code; findings with file and failing input |
 | `repo-scan` | no | hygiene sweep (missing `RequireAuthorization`, TODOs, stray secrets), compared with `docs/planning/repo-check.md` |
 
+When to use it and what happens on failure: [delegation.md](delegation.md).
+
 Not for: design decisions, schema or token changes, new services, anything touching auth or secrets. Those stay with the senior session.
 
 ## What it can and cannot do

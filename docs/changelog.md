@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-02: delegation rules
+- [process/delegation.md](process/delegation.md): triage rubric (hard-no list, 0-10 score), brief checklist, escalation ladder (one retry, then Claude takes over) and a run log for the OpenCode junior.
+
 ## 2026-12-02: documentation restructure
 - Docs grouped into `guide/`, `reference/`, `how-to/`, `process/`, `planning/`, plus `decisions/` and `plans/`; index in [README.md](README.md).
 - `services-plan.md` merged into [planning/roadmap.md](planning/roadmap.md#backlog-services-and-platform-ideas).
