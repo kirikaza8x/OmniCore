@@ -8,7 +8,7 @@
 Claude-to-junior task protocol is in [docs/opencode.md](docs/opencode.md#claude-to-opencode-handoff).
 
 ## What this is
-**OmniCore** is a .NET 9 service-oriented backend (`backend/c#/`), a Next.js web client (`frontend/web/`, ADR 0005) and Docker
+**OmniCore** is a .NET 9 service-oriented backend (`backend/c#/`), an Angular web client (`frontend/angular/`, ADR 0013, primary) and a Next.js web client (`frontend/web/`, ADR 0005, kept) and Docker
 infrastructure (`infra/docker/`). Other backend languages are planned, not in the repo.
 
 | Project | Responsibility |
@@ -17,6 +17,7 @@ infrastructure (`infra/docker/`). Other backend languages are planned, not in th
 | `OmniCore.Services.User` | Profiles, settings, addresses (ADR 0004). Profile id = Auth account id, created from `AccountRegisteredIntegrationEvent`; `/api/v1/users/me/...`. Own database (schema `users`). Tenant profiles (`/me/tenant-profile`, ADR 0001 step 3) written 2026-11-25, CI awaited. Built and tested by CI 2026-11-22; not run as a compose stack. |
 | `OmniCore.Services.Notification` | E-mail (SMTP/Mailpit) and named-webhook delivery behind `INotificationChannel`, built-in templates, dedup, admin delivery log; consumes `AccountRegisteredIntegrationEvent`. Own database (schema `notification`). Pattern for new services: `docs/new-service.md`. consumes the Auth password-reset and e-mail-verification events too (ADR 0009); CI green (developer reported 2026-11-24). |
 | `OmniCore.Shared` | Shared library: Domain (DDD base types, `Result`, `Error`), Application (MediatR behaviours), Infrastructure (EF, MassTransit + outbox, Redis, MinIO, config), Api (Carter, JWT bearer, CORS, rate limiting, Swagger), Contracts (integration events). |
+| `frontend/angular` | Angular 22 web client (ADR 0013, plan 0009). Step 1 scaffold only: layer rules enforced by ESLint, no features yet. The cookie BFF will be an ASP.NET Core + YARP host `OmniCore.Bff` (next step, unbuilt until CI). See `frontend/angular/README.md`. |
 | `frontend/web` | Next.js 16 web client: BFF route handlers keep tokens in httpOnly cookies, features `auth` and `profile`, layer rules enforced by ESLint. See `frontend/web/README.md`. |
 | nginx gateway | `infra/docker/` : routes `/api/v1/auth/`, `/api/v1/users/` and `/api/v1/notifications/` (compose stack never started), per-IP `limit_req`, no JWT validation (ADR 0002). |
 
@@ -156,5 +157,6 @@ Work happens on branch `develop`; `main` is updated by merging `develop` on requ
 - [x] 2026-11-26: OpenCode guard now allows `(` `)` in paths (route groups); new `opencode-ci-report.yml` comments "CI green, ready for review" on the originating issue when branch CI finishes (trailer `OpenCode-Issue: #N`). Needs `main` to get the workflow files to fire; **unrun, awaits CI/first use**.
 - [x] 2026-11-26: `branch-cleanup.yml` (weekly + manual dry-run; deletes merged and stale `opencode/**` branches, never develop/main) and OpenCode branches named `opencode/<role>-<task-slug>-<run>`; **unrun, awaits CI/first use** (needs `main`).
 - [x] 2026-11-27: `docs/workflow.md` rewritten as one end-to-end sequence (issue, plan/ADR, branch, implement, push/CI, review, merge, release, cleanup; roles; definition of done); `ci-cd.md` aligned with `auto` mode and the new workflows; Claude skill `omnicore-workflow` proposed. Swagger UI image moved to `latest` by the owner (PR #10), to be pinned.
+- [x] 2026-12-02 (branch `feat/angular-client`): owner switched the web client to Angular; Next.js folder kept. ADR 0013 (BFF stays, hosted by ASP.NET Core + YARP), plan 0009, `frontend/angular` scaffold (lint with layer rules, typecheck, 2 tests, build green locally), CI job `angular` added; **CI awaited**. Next: `OmniCore.Bff` (unbuildable in the sandbox, CI only), then auth and profile features.
 - [ ] Next: owner makes `ci-gate` the required check (repo setting), owner generates `JWT_PRIVATE_KEY_PEM` and does the cut-over, then drop the plain token columns
 - [ ] Owner decisions pending: MinIO image (F7: keep the coollabsio fork, build from source, or switch store), keep or drop the User service in compose

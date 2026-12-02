@@ -81,6 +81,7 @@ Candidates, effort and order: [services-plan.md](services-plan.md). Each new ser
 
 ## Phase 14: web client (ADR 0005)
 - [x] `frontend/web`: Next.js, BFF cookies, sign in / register / profile, Dockerfile, compose profile `web`, CI workflow
+- [ ] `frontend/angular` (ADR 0013, plan 0009): step 1 scaffold written 2026-12-02 (lint, typecheck, 2 tests, build green locally; CI awaited); next the `OmniCore.Bff` host, then auth and profile features, then Docker
 - [ ] Run it against the real stack (compose `--profile web`), then add Playwright smoke tests
 - [ ] Apply the theme setting, edit/promote addresses, show other users' public profiles
 - [x] Password reset and e-mail verification screens: `/forgot-password`, `/reset-password?token=`, `/verify-email?token=`, BFF routes, button on the profile page (2026-11-24; lint, typecheck, 20 tests, build and a fake-gateway smoke green locally; ADR 0009)

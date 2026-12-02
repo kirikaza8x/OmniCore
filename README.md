@@ -1,7 +1,7 @@
 # OmniCore
 
-OmniCore is a modular, service-oriented backend with Docker infrastructure and a Next.js web client
-(`frontend/web`, see its README). **Only the C# (.NET 9) backend exists today**; services in other languages (for example the Python `owl_editor` service) are planned, see
+OmniCore is a modular, service-oriented backend with Docker infrastructure and two web clients: **Angular** (`frontend/angular`, primary, ADR 0013) and Next.js
+(`frontend/web`, kept, ADR 0005). **Only the C# (.NET 9) backend exists today**; services in other languages (for example the Python `owl_editor` service) are planned, see
 [docs/integrations/owl-editor.md](docs/integrations/owl-editor.md).
 
 **Status:** working prototype, not production-ready. All three backend services (Auth, User, Notification) build in CI and have automated unit and integration tests; integration tests use Postgres and RabbitMQ testcontainers. The local Compose stack was smoke-tested on 2026-11-25; all three APIs and required infrastructure reported healthy. Build cache rationale is recorded in [ADR 0012](docs/decisions/0012-dotnet-nuget-build-cache.md). See [docs/repo-check.md](docs/repo-check.md) for the numbered findings and [docs/roadmap.md](docs/roadmap.md) for the plan.
