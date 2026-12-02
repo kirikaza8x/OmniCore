@@ -15,6 +15,7 @@ One Markdown plan per non-trivial change. The workflow is in [../workflow.md](..
 | [0006-observability.md](0006-observability.md) | done, CI green | OpenTelemetry + Seq + Prometheus + Grafana profile (ADR 0011) |
 | [0007-multitenancy.md](0007-multitenancy.md) | in progress (steps 1-2b green, 3 next) | multi-tenancy rollout (ADR 0001) |
 | [0008-junior-batch-1.md](0008-junior-batch-1.md) | A, B done; C waiting | first OpenCode tasks: event catalogue, reserved usernames, web theme |
+| [0009-angular-client.md](0009-angular-client.md) | in progress (step 1) | Angular web client + ASP.NET Core BFF, Next.js client kept (ADR 0013) |
 
 Statuses: `planned`, `in progress`, `blocked`, `done`, `abandoned`.
 
