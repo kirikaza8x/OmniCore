@@ -1,6 +1,6 @@
 name: opencode
 
-# A free-model OpenCode agent as a junior developer (ADR 0007, docs/opencode.md).
+# A free-model OpenCode agent as a junior developer (ADR 0007, docs/process/opencode.md).
 #
 #   agent   : read-only token, no secrets. Runs OpenCode, then screens the result (guard.sh) and builds/tests it
 #             (validate.sh). Its only output is a patch + a report (artifact). It cannot push.

@@ -57,4 +57,4 @@ in the same commit, then regenerate the EF snapshot.
 
 ## Known gaps
 
-None raised specifically against this layer. Cross-service findings are in the master README and `docs/repo-check.md`.
+None raised specifically against this layer. Cross-service findings are in the master README and `docs/planning/repo-check.md`.

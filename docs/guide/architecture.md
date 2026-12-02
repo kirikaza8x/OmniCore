@@ -36,16 +36,16 @@ The solution (`OmniCore.slnx`) lists 30 projects, including unit and integration
 ## Request path
 client -> nginx gateway (`infra/docker/nginx/nginx.conf`, prefix routing, one block per service) -> service `.Api`
 (Carter endpoints) -> MediatR command/query (pipeline behaviours) -> domain -> EF Core. Auth issues RS256 JWTs with a
-JWKS endpoint; HS256 with `Jwt__Secret` stays as a legacy mode until cut-over ([ADR 0003](decisions/0003-auth-token-hardening.md)).
+JWKS endpoint; HS256 with `Jwt__Secret` stays as a legacy mode until cut-over ([ADR 0003](../decisions/0003-auth-token-hardening.md)).
 Each service validates tokens. The gateway routes `/api/v1/auth/`, `/api/v1/users/` and `/api/v1/notifications/` with
-their specs, and applies per-IP rate limits ([ADR 0002](decisions/0002-gateway-auth-and-rate-limits.md)).
+their specs, and applies per-IP rate limits ([ADR 0002](../decisions/0002-gateway-auth-and-rate-limits.md)).
 
 ## Messaging
 Integration events (`Shared.Contracts`) go through MassTransit. `MessageBroker__Provider` is `RabbitMQ` or `Kafka`
 (default `RabbitMQ`; the value `Both` is **rejected** at startup, and the compose default was changed from `Both`). The outbox is the **MassTransit EF Core outbox**
 (`AddEntityFrameworkOutbox` + `UseBusOutbox`, switched by `MessageBroker__EnableOutbox`, default on); the comment in
 `MessageBrokerConfig` says it only applies to the RabbitMQ provider. The older hand-written outbox/inbox was removed;
-`IOutboxService` remains as an abstraction. Redis is the distributed cache, MinIO is object storage. Every integration event, with its publisher, consumers, fields and secret handling, is catalogued in [events.md](events.md).
+`IOutboxService` remains as an abstraction. Redis is the distributed cache, MinIO is object storage. Every integration event, with its publisher, consumers, fields and secret handling, is catalogued in [events.md](../reference/events.md).
 
 ## Runtime layout (`infra/docker`)
 `docker-compose.yml` includes `database` (postgres:17), `infra` (RabbitMQ, Redis, MinIO, Kafka + Kafka UI),

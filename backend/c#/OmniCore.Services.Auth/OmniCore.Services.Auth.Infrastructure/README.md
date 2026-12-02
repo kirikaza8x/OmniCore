@@ -33,7 +33,7 @@ Everything in the Auth service that touches the outside world: the PostgreSQL da
 | Class | Implements | Notes |
 |---|---|---|
 | `PasswordHasherService` | `IPasswordHasherService` | BCrypt.Net, work factor 12 hard-coded. |
-| `JwtTokenService` | `IJwtTokenService` | Signs access tokens with RS256 (key from `JwtKeySet`, `kid` header) or HS256 while `Jwt__Secret` is set; claims: id, e-mail, name, roles, jti. See [docs/auth-tokens.md](../../../../docs/auth-tokens.md). |
+| `JwtTokenService` | `IJwtTokenService` | Signs access tokens with RS256 (key from `JwtKeySet`, `kid` header) or HS256 while `Jwt__Secret` is set; claims: id, e-mail, name, roles, jti. See [docs/reference/auth-tokens.md](../../../../docs/reference/auth-tokens.md). |
 | `RefreshTokenService` | `IRefreshTokenService` | 64 random bytes (Base64), lifetime and `MaxActiveSessions` (session cap, default 10) from `JwtConfig`. |
 | `GooglePayloadValidatorService` | `IGooglePayloadValidatorService` | Validates a Google ID token against `GoogleAuth__ServerClientId`. No caller yet. |
 
@@ -69,9 +69,9 @@ Shared sections (`Database`, `MessageBroker`, `Redis`, `Jwt`, ...) are documente
 **Change the session cap or purge:** `Jwt__MaxActiveSessions`, `RefreshTokenCleanup__RetentionDays`, `__IntervalHours`, `__Enabled`.
 
 ## Known gaps
-Ids from `docs/repo-check.md`; new ones (`AI1`..`AI8`) are added there in the same commit.
+Ids from `docs/planning/repo-check.md`; new ones (`AI1`..`AI8`) are added there in the same commit.
 - **AI1 (new, medium)** Usernames are case-sensitive: `Alice` and `alice` are two accounts (the unique index and the lookups compare the exact string), while e-mail is lower-cased by the value object. Impersonation risk and confusing login. Normalise in the `Username` value object (or index on `lower(username)`) with a migration that first checks for existing duplicates: needs a short ADR.
-- **AI2 (new)** `SessionRepository`, `UserSession` and the `user_sessions` table are unused: refresh tokens already act as sessions (cap, rotation, reuse detection). Decide in the entity review (`docs/entities.md`): drop it or make it the single session record.
+- **AI2 (new)** `SessionRepository`, `UserSession` and the `user_sessions` table are unused: refresh tokens already act as sessions (cap, rotation, reuse detection). Decide in the entity review (`docs/reference/entities.md`): drop it or make it the single session record.
 - **AI3 (new, low)** Soft delete is not enforced by the data layer: the `HasQueryFilter` lines in `AuthDbContext` are commented out, so repositories return soft-deleted accounts. Login is still refused because `Account.SoftDelete()` sets `IsActive = false`, but the username and e-mail stay reserved (AD3, D1).
 - **AI4 (new, low)** `GoogleAuthConfig.ServerClientId` is `[Required]`, so the service refuses to start without a Google client id even though no endpoint uses Google login (the integration test factory has to set it too). Make it optional until the feature exists.
 - **AI5 (new, low)** BCrypt work factor is hard-coded to 12 and passwords are never re-hashed on login when the cost changes. Move the cost to config and add `NeedsRehash` on login.

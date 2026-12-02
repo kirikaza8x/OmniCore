@@ -3,7 +3,7 @@
 - Status: done
 - Date: 2026-11-23
 - Owner: agent session
-- Related: `docs/ci-cd.md`, `docs/workflow.md`, `CLAUDE.md`
+- Related: `docs/process/ci-cd.md`, `docs/process/workflow.md`, `CLAUDE.md`
 
 ## Problem
 
@@ -28,9 +28,9 @@ and different docs.
 
 ## Plan
 
-1. Add `docs/workflow.md`, `docs/plans/README.md` and this plan.
+1. Add `docs/process/workflow.md`, `docs/plans/README.md` and this plan.
 2. Rewrite `.github/workflows/backend.yml`: path filters, `changes`, selective test lists, `ci-gate`.
-3. Update `docs/ci-cd.md`, `README.md`, `CLAUDE.md` and the OpenCode role prompt.
+3. Update `docs/process/ci-cd.md`, `README.md`, `CLAUDE.md` and the OpenCode role prompt.
 4. Verify the workflow locally where possible (`actionlint` if available, YAML parse, shell syntax) and push.
 5. Developer reports CI; inspect only a failure.
 

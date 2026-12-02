@@ -92,7 +92,7 @@ Domain event = inside one service, in memory, before commit. Integration event =
 - If a token that was already used shows up again, the aggregate treats it as theft and **revokes all sessions**. The
   handler then calls `SaveChangesAsync` itself, because `UnitOfWorkBehavior` would skip the save on a failure result
   (finding A1: the revocation used to be silently lost).
-- Design reasons are in `docs/auth-tokens.md` and ADR 0003: refresh tokens are stored **hashed**, a rotation guard
+- Design reasons are in `docs/reference/auth-tokens.md` and ADR 0003: refresh tokens are stored **hashed**, a rotation guard
   (`xmin`) prevents two parallel refreshes both succeeding, sessions are capped at 10, RS256 + JWKS endpoint.
 - Not traced line by line for this guide: `LoginCommandHandler` (note A9: same generic failure message for unknown
   user and wrong password, constant-cost check), `LogoutCommandHandler`, `JwtTokenService`.
@@ -107,7 +107,7 @@ git log --format='%h %ad %s' --date=short ddee157..develop -- backend/c#/OmniCor
 
 Highlights from the history: refresh-token reuse persistence (`c68d898`), no password hash cached in Redis
 (`c5ca9ac`), admin-only `UpdateRole`/`GetAccountById` (`8a72059`), JWT algorithm pin and startup validation (`33f7d34`),
-broker default set to RabbitMQ (`417cd66`), input limits (`2be8a26`). The full list with reasons: `docs/repo-check.md`
+broker default set to RabbitMQ (`417cd66`), input limits (`2be8a26`). The full list with reasons: `docs/planning/repo-check.md`
 (findings S1-S13 Shared, A1-A18 Auth, U1-U10 User).
 
 ## 6. The parts you did not write: where to start
@@ -116,10 +116,10 @@ broker default set to RabbitMQ (`417cd66`), input limits (`2be8a26`). The full l
 |---|---|---|
 | Multi-tenancy | `docs/decisions/0001-multitenancy.md`, `docs/plans/0007-multitenancy.md` | `TenantBehavior`, `TenantSaveChangesInterceptor`, Auth `TenantSelector`, `tenant_id` claim |
 | Password reset, e-mail verification | ADR 0009, plan 0004 | Auth commands `RequestPasswordReset`, `ResetPassword`, `ConfirmEmail`; Notification consumers |
-| User service | ADR 0004, `docs/entities.md` | `OmniCore.Services.User.Application/Features` |
-| Notification service | ADR 0006, `docs/new-service.md` | `OmniCore.Services.Notification.Application` (channels, templates, dedup) |
+| User service | ADR 0004, `docs/reference/entities.md` | `OmniCore.Services.User.Application/Features` |
+| Notification service | ADR 0006, `docs/how-to/new-service.md` | `OmniCore.Services.Notification.Application` (channels, templates, dedup) |
 | Gateway | ADR 0002, `infra/docker/nginx/` | rate limits, why JWTs are validated in the services |
-| CI | `docs/ci-cd.md` | `.github/workflows/backend.yml` |
+| CI | `docs/process/ci-cd.md` | `.github/workflows/backend.yml` |
 | Web clients | ADR 0005, ADR 0013 | `frontend/web/README.md`, `frontend/angular/README.md` |
 
 ## 7. Check yourself (answer without opening the code, then verify)

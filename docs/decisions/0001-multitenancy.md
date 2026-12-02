@@ -3,7 +3,7 @@
 - Status: **accepted by delegation 2026-11-24** (owner: "finish all before a 4th service"). Step 1 (Shared) written, unbuilt; steps 2-4 not started. Plan: `docs/plans/0007-multitenancy.md`.
 - Date: 2026-11-19
 - Scope: `OmniCore.Shared`, `OmniCore.Services.Auth`, `OmniCore.Services.User`, the gateway
-- Basis: a read of the code (see `docs/repo-check.md`). Nothing was built or run.
+- Basis: a read of the code (see `docs/planning/repo-check.md`). Nothing was built or run.
 
 ## Context: what exists today
 

@@ -68,7 +68,7 @@ The business model of the Auth service, free of frameworks: the `Account` aggreg
 **Add a value object:** `public sealed record X { public static Result<X> Create(string? v) {...} }`, plus a converter in the entity configuration.
 
 ## Known gaps
-Ids from `docs/repo-check.md`; new ones (`AD1`..`AD8`) are added there in the same commit. The wider entity review is in `docs/entities.md`.
+Ids from `docs/planning/repo-check.md`; new ones (`AD1`..`AD8`) are added there in the same commit. The wider entity review is in `docs/reference/entities.md`.
 - **AD1 (new, medium)** System roles are ordinary rows identified by **string literals** (`"Admin"`, `"SuperAdmin"` in the endpoints, `"User"` in Application and the seeder). `UpdateRole` lets an admin rename them, which silently breaks authorization (`RequireRoles("Admin")`) and default-role assignment. Add `RoleNames` constants in the Domain and an `IsSystem` flag (rename/delete refused), with a migration.
 - **AD2 (new)** `Deactivate`, `SoftDelete` and `AttachEmail` raise **no** domain event, so nothing (no integration event, no cache eviction) tells other services that an account was disabled, deleted or changed its e-mail (AC1). They also ignore their actor parameters (`reasonBy`, `deletedBy`, `updatedBy` are never used), so the audit trail does not say who did it.
 - **AD3 (new)** Soft delete is half done: a deleted account keeps its username and e-mail reserved forever, there is no restore, no purge and no query filter (AI3). Decide the policy with D1 (one flag or two) before building account deletion.

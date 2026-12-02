@@ -47,7 +47,7 @@ Everything comes from environment variables (`Section__Key`), validated at start
 - The caller's identity comes from the token (`ICurrentUserService`), never from a request body.
 - Shared holds generic code only; anything about accounts, profiles or any one service's rules belongs in that service.
 
-## Known problems, by project (full text in `docs/repo-check.md`)
+## Known problems, by project (full text in `docs/planning/repo-check.md`)
 | Project | Ids | Headlines |
 |---|---|---|
 | Domain | D1-D6 | `ISoftDeletable` mixes inactive and deleted; namespaces do not match folders; unused types |
@@ -61,4 +61,4 @@ Everything comes from environment variables (`Section__Key`), validated at start
 2. I1 (allow-list for dynamic filter/sort) before any endpoint exposes paging.
 3. I3 (per-service queue names) before the User service consumes events.
 4. AP1/AP2/S6 together, only when a real query needs caching.
-5. D1 with the entity review (`docs/entities.md`), then the clean-ups (D4, D5, D6, I4, I5, I7, W7).
+5. D1 with the entity review (`docs/reference/entities.md`), then the clean-ups (D4, D5, D6, I4, I5, I7, W7).

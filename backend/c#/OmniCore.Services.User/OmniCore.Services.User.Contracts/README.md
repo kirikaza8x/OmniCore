@@ -23,5 +23,5 @@ Same as [Auth.Contracts](../../OmniCore.Services.Auth/OmniCore.Services.Auth.Con
 **Add the first event:** add a project reference to `Shared.Contracts`, create `Events/UserProfileUpdatedIntegrationEvent.cs`, and publish it from a domain-event handler in `User.Application` through `IEventBus`. There are no outgoing events today and no User cache-invalidation handler; `Features/Profiles/IntegrationEvents/AccountRegisteredIntegrationEventHandler.cs` shows where an event consumer goes. Check queue/consumer names first (I3).
 
 ## Known gaps
-New ids (`UC1`) are added to `docs/repo-check.md` in the same commit.
+New ids (`UC1`) are added to `docs/planning/repo-check.md` in the same commit.
 - **UC1 (low)** No outgoing contracts yet. Decide which profile changes other services need (display name, avatar) before inventing events. Consuming Auth's `AccountRegisteredIntegrationEvent` is handled in `User.Application` through `Auth.Contracts` (U6 fixed); Auth does not reference User.

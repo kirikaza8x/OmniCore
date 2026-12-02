@@ -3,7 +3,7 @@
 - Status: **accepted as the default for now** (low risk, easy to reverse). The owner can overturn it.
 - Date: 2026-11-20
 - Scope: `infra/docker/nginx/nginx.conf`
-- Related findings: F2, F6, S2, S3, A8 in `docs/repo-check.md`
+- Related findings: F2, F6, S2, S3, A8 in `docs/planning/repo-check.md`
 
 ## Context
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scaffold a new OmniCore service from backend/c#/scripts/templates/service (see docs/new-service.md).
+"""Scaffold a new OmniCore service from backend/c#/scripts/templates/service (see docs/how-to/new-service.md).
 
     python3 scaffold.py Notification --route notifications --port 5003 --consumes Auth
 
@@ -140,7 +140,7 @@ Still to do by hand (decisions, not boilerplate):
   2. infra/docker/nginx/nginx.conf             - add `location /api/v1/{ctx['__route__']}/ {{ ... }}` and /specs/{lower}.json (copy the users block)
   3. .env.example                              - {lower.upper()}_SERVICE_PORT and SWAGGER_URLS entry
   4. Generate the first migration (pwsh add-migration.ps1, or the CI generator branch) and commit it with the entities
-  5. Write docs: service README, ADR if the design is risky, CLAUDE.md map, services-plan status
+  5. Write docs: service README, ADR if the design is risky, CLAUDE.md map if needed, docs/planning/roadmap.md backlog status, docs/changelog.md line
 """)
 
 

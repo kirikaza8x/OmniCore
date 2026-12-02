@@ -4,7 +4,7 @@
 #   OTEL_TRACES_ENDPOINT=http://seq:5341/ingest/otlp/v1/traces
 #   OTEL_METRICS_ENDPOINT=http://prometheus:9090/api/v1/otlp/v1/metrics
 # Seq http://localhost:5341  Prometheus http://localhost:9090  Grafana http://localhost:3001 (admin / GRAFANA_ADMIN_PASSWORD)
-# All ports are bound to 127.0.0.1. Seq runs without a login: never expose it. See docs/observability.md.
+# All ports are bound to 127.0.0.1. Seq runs without a login: never expose it. See docs/how-to/observability.md.
 services:
   seq:
     image: datalust/seq:2025.2
