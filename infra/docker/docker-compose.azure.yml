@@ -1,0 +1,38 @@
+# Local Azure Storage emulator (Azurite: Blob 10000, Queue 10001, Table 10002), for practising against the Azure
+# Storage APIs without an account. Not started by default: enable the profile.
+#
+#   docker compose --profile azure up -d azure-emulator
+#
+# Point the Azure CLI, an Azure SDK or Azure Storage Explorer at it with the documented development account:
+#   az storage container create --name demo --connection-string "UseDevelopmentStorage=true"
+# (`UseDevelopmentStorage=true` expands to the well-known `devstoreaccount1` account on 127.0.0.1; the key is
+# public in Microsoft's Azurite docs, so it is deliberately not repeated here.)
+#
+# Not a drop-in for MinIO: the services' `Storage__*` settings speak the S3 API, and Azurite speaks the Azure Blob API.
+# Use the AWS emulator (docker-compose.aws.yml) when you want to swap the S3 endpoint; use this one to practise
+# Azure Blob / Queue / Table. Azurite does not emulate Service Bus, Key Vault, Entra ID or Cosmos DB: Microsoft ships
+# separate emulators for Service Bus and Cosmos DB (heavier, not added yet).
+# Written without a Docker daemon: validated with `docker compose config` and the CI tag check only, never started.
+# The tag below could not be checked from the agent sandbox (mcr.microsoft.com unreachable): CI's "Pinned images
+# exist" step is the first real check.
+
+services:
+  azure-emulator:
+    image: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    container_name: omnicore-azure-emulator
+    restart: unless-stopped
+    profiles: [azure]
+    command: >
+      azurite --location /data --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck
+    ports:
+      - "${AZURE_EMULATOR_BLOB_PORT:-10000}:10000"
+      - "${AZURE_EMULATOR_QUEUE_PORT:-10001}:10001"
+      - "${AZURE_EMULATOR_TABLE_PORT:-10002}:10002"
+    volumes:
+      - azure-emulator-data:/data
+    networks:
+      - omnicore-network
+
+volumes:
+  azure-emulator-data:
+    name: omnicore-azure-emulator-data
