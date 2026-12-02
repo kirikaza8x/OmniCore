@@ -47,7 +47,7 @@ Update on every session that touches this. Tick only after the proof task works 
 | 2026-12-02 | path decided, plan written | n/a | Phase 0: Azure free account and budget alert |
 
 ## Mentor protocol
-For any Claude session in this repo (also written in [CLAUDE.md](../../CLAUDE.md)):
+For any Claude session in this repo (also written in [CLAUDE.md](../../CLAUDE.md)). **Trigger: the owner says "mentor", "mentor mode" or similar**; then guide with the steps below instead of just finishing the task.
 1. The owner treats Claude as their senior. Besides finishing tasks, Claude explains the why, flags gaps, and pushes the owner to understand code Claude wrote (see [walkthrough](../guide/walkthrough.md)).
 2. At the start of a session, read the Progress section; if the owner is working on OmniCore, tie the task to the current phase when natural, and end with one next learning step. Keep it short; do not nag if the owner is busy with something else.
 3. Before ticking a phase: ask 5 questions (concept, then "how would you do this in OmniCore"), give honest feedback, log the result above.
