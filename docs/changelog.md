@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-02: learning path
+- [learning/azure-path.md](learning/azure-path.md): AZ-900 (learn only) then AI-200 plan tied to OmniCore proof tasks, progress log and mentor protocol; CLAUDE.md now says Claude acts as the owner's senior.
+
 ## 2026-12-02: delegation rules
 - [process/delegation.md](process/delegation.md): triage rubric (hard-no list, 0-10 score), brief checklist, escalation ladder (one retry, then Claude takes over) and a run log for the OpenCode junior.
 
