@@ -1,6 +1,6 @@
 # ADR 0011: Observability with OpenTelemetry, Seq, Prometheus and Grafana
 
-- Status: **accepted by delegation** (owner said "continue with the plan"; `docs/services-plan.md` item 2)
+- Status: **accepted by delegation** (owner said "continue with the plan"; `docs/planning/roadmap.md` item 2)
 - Date: 2026-11-24
 - Scope: `OmniCore.Shared.Api`, `infra/docker` (new opt-in profile), docs
 - Related: plan `docs/plans/0006-observability.md`, repo-check A18

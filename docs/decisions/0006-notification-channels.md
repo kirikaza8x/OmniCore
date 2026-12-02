@@ -3,7 +3,7 @@
 - Status: **accepted (retroactive)** — code already follows this shape; the ADR was missing and is added 2026-11-23.
 - Date: 2026-11-23
 - Scope: `backend/c#/OmniCore.Services.Notification/**`
-- Related findings: NT1, NT2, AC1 in `docs/repo-check.md`
+- Related findings: NT1, NT2, AC1 in `docs/planning/repo-check.md`
 
 ## Context
 

@@ -4,7 +4,7 @@
 .DESCRIPTION
     Thin wrapper around scaffold.py (the renderer; needs Python 3.8+). It writes the five service projects and three
     test projects following the Auth/User pattern, then patches OmniCore.slnx, init-dbs.sql, .env.example and the CI
-    test loops. The compose and nginx snippets are printed, not applied. See docs/new-service.md.
+    test loops. The compose and nginx snippets are printed, not applied. See docs/how-to/new-service.md.
     UNVERIFIED: this wrapper has not been run (no pwsh in the agent sandbox); scaffold.py itself was run.
 .EXAMPLE
     pwsh scaffold_service.ps1 -Name Notification -Route notifications -Port 5003 -Consumes Auth

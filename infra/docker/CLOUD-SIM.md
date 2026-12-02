@@ -34,7 +34,7 @@ Layering: `docker-compose.yml` (dev base) + `docker-compose.prod.yml` (Productio
 ## Known limits
 - Replicas all run migrations at startup (A18); with two replicas the first one wins and the other waits or retries. Fix is in the roadmap.
 - Published MinIO ports and the 5001/5002 ports (dev only) are the "holes" to close in a real deployment; here 5001/5002 are already closed.
-- No TLS, no real DNS, no autoscaling, one host. For TLS practice put Caddy or Traefik in front of the gateway (see [services-plan](../../docs/services-plan.md)).
+- No TLS, no real DNS, no autoscaling, one host. For TLS practice put Caddy or Traefik in front of the gateway (see the [roadmap backlog](../../docs/planning/roadmap.md#backlog-services-and-platform-ideas)).
 - `read_only` root filesystems are not enabled: the .NET images were not checked for write needs.
 
 ## AWS emulator (optional)

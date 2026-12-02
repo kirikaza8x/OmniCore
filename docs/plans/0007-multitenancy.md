@@ -1,7 +1,7 @@
 # 0007: Multi-tenancy rollout (ADR 0001)
 
-- Status: step 1 CI green (developer reported 2026-11-24, after fixing CS1061); step 2a CI green (developer: "continue"); step 2b CI green (seen 2026-11-24); step 3 CI green (seen 2026-11-25); step 4 written 2026-11-25, web checked locally, backend unbuilt (CI awaited)
-- Related: ADR 0001, `docs/services-plan.md` guardrail (decide before the next service)
+- Status: step 1 CI green (developer reported 2026-11-24, after fixing CS1061); step 2a CI green (developer: "continue"); step 2b CI green (seen 2026-11-24); step 3 CI green (seen 2026-11-25); step 4 CI green (seen 2026-11-25, f3d9cc9); plan complete, `platform_roles` deferred (needs an ADR)
+- Related: ADR 0001, `docs/planning/roadmap.md` guardrail (decide before the next service)
 
 ## Steps (each is a CI-green commit before the next)
 1. **Shared** (written): `TenantId` as Guid; `ITenantContext` (+ `TenantContext`: claim `tenant_id`, explicit scope for consumers, system scope);

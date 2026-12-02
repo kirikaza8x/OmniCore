@@ -37,8 +37,8 @@ Small, one outcome per issue. Junior tasks are issues too (`/oc <role>: <task>` 
 ## 2. Plan first
 Every non-trivial change starts with a Markdown plan; trivial fixes (typo, broken link) skip the file but still update the docs they invalidate.
 
-1. Read `CLAUDE.md`, `docs/architecture.md`, the service/layer `README.md`, `docs/roadmap.md`, `docs/repo-check.md`.
-2. Add `docs/plans/NNNN-short-title.md` from the template in [plans/README.md](plans/README.md): problem, scope, non-goals, files, tests, docs, risks, CI jobs it should trigger.
+1. Read `CLAUDE.md`, `docs/guide/architecture.md`, the service/layer `README.md`, `docs/planning/roadmap.md`, `docs/planning/repo-check.md`.
+2. Add `docs/plans/NNNN-short-title.md` from the template in [plans/README.md](../plans/README.md): problem, scope, non-goals, files, tests, docs, risks, CI jobs it should trigger.
 3. Risky change (schema, token format, rename, new service, new dependency): write the ADR first in `docs/decisions/`. The plan links the ADR; the ADR holds the decision.
 4. One plan per area at a time; update the plan before the code when scope changes.
 
@@ -51,15 +51,12 @@ Every non-trivial change starts with a Markdown plan; trivial fixes (typo, broke
 
 ## 4. Implement
 - Tests with the code; never weaken or skip a test to get green.
-- Docs are part of the change: affected READMEs, `architecture.md`, `roadmap.md`, `repo-check.md`, `CLAUDE.md` progress lines, the ADR, the plan status. A change is not done while its docs describe the old behaviour.
+- Docs are part of the change: affected READMEs, `architecture.md`, `roadmap.md`, `repo-check.md`, a line in [../changelog.md](../changelog.md), the ADR, the plan status. A change is not done while its docs describe the old behaviour.
 - Migrations are in the same commit as the entity change (and the snapshot test must stay green).
 - Never commit secrets; examples use `CHANGE_ME`.
 
 ## 5. Push and CI
-Agent sessions have no NuGet access, so GitHub Actions builds. Rules (details: [ci-cd.md](ci-cd.md)):
-- Say "CI green" only after seeing a `completed` + `success` run (or the developer reporting it). Otherwise "pushed, CI awaited".
-- `auto` mode (current): the agent checks once per push after other useful work, reads failures from annotations, fixes and pushes. `manual`: push and stop.
-- A `cancelled` run is not a failure: re-run it (a newer push in the same branch cancels the older run).
+Agent sessions have no NuGet access, so GitHub Actions builds. Say "CI green" only after a `completed` + `success` run was seen; otherwise "pushed, CI awaited". Check once per push, never poll; read failures from annotations. Full rules: [ci-cd.md](ci-cd.md#ci-rules-for-agents).
 
 ## 6. Review
 - The author never reviews alone. Humans and Claude read the diff line by line.
@@ -67,7 +64,7 @@ Agent sessions have no NuGet access, so GitHub Actions builds. Rules (details: [
 - Check every new endpoint for `RequireAuthorization()` / roles, and that tenant and caller ids come from the token.
 
 ## 7. Merge into `develop`
-`git merge --no-ff` (OpenCode branches) or a PR into `develop`. Update `CLAUDE.md` progress after the merge.
+`git merge --no-ff` (OpenCode branches) or a PR into `develop`. Add a line to [../changelog.md](../changelog.md) after the merge.
 
 ## 8. Release to `main`
 Only when the owner asks. Merge `develop` into `main`, confirm CI on `main`. With branch protection on, this goes through a PR that needs `ci-gate`.
@@ -81,7 +78,7 @@ Only when the owner asks. Merge `develop` into `main`, confirm CI on `main`. Wit
 | Friends | feature/fix branches and PRs into `develop` (collaborator access) | push to `main` or `develop` directly |
 
 ## Definition of done
-Code and tests written, docs and plan updated, CI green on the branch, diff reviewed by someone else, merged into `develop`, `CLAUDE.md` progress line added.
+Code and tests written, docs and plan updated, CI green on the branch, diff reviewed by someone else, merged into `develop`, changelog line added.
 
 ## Skill
 The repeatable parts of this page are also packaged as a Claude skill (`omnicore-workflow`) so a new session follows the same sequence.

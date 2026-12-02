@@ -19,7 +19,7 @@ review, not by pretending the two agents have identical isolation.
 Add three repository files:
 
 - `.github/copilot-instructions.md`: repository-wide rules for Copilot chat, code review and cloud agent sessions. It
-  points to `CLAUDE.md` and `docs/workflow.md` as the sources of truth and states the junior-agent limits.
+  points to `CLAUDE.md` and `docs/process/workflow.md` as the sources of truth and states the junior-agent limits.
 - `.github/agents/omnicore-junior.agent.md`: a custom agent profile named `OmniCore Junior`. It is selected in the
   Copilot Agents tab or when assigning an issue. Its tools are `read`, `search`, `edit` and `terminal`; its prompt requires
   the plan-first workflow, small diffs, tests with code, docs in the same change, and one draft pull request per task.

@@ -65,7 +65,7 @@ Validators (`...Validator`) sit next to each request. Rules worth knowing: regis
 **Use a new security service:** add the interface in `Abstractions/Security`, implement it in `Auth.Infrastructure/Services/Security`, it is registered by the Scrutor scan.
 
 ## Known gaps
-Ids from `docs/repo-check.md`; new ones (`AN1`..`AN8`) are added there in the same commit.
+Ids from `docs/planning/repo-check.md`; new ones (`AN1`..`AN8`) are added there in the same commit.
 - **AN1 (new, medium)** Register returns an access token with the role `"User"` hard-coded, while the real role row is attached by the event handler, which only logs when the `User` role does not exist. On a database without the seeded role, registration succeeds, the token claims `User`, and the account has no role. Make a missing default role a failure (or have the aggregate take the role id), and take the roles for the token from the saved account.
 - **AN2 (new)** Role changes are not instant: roles are baked into the access token, so an assign/remove takes effect at the next refresh (up to the access-token lifetime). Removing a role does not revoke sessions. Acceptable for now; state it in the API docs or revoke sessions on role removal.
 - **AN3 (new)** Dead cache code. `PasswordChanged` / `EmailConfirmed` are never raised by any command (no change-password or confirm-e-mail feature), nothing ever writes `auth:roles:all`, `auth:role:id:<id>` or `auth:account:id:<id>`, and `CachingBehavior` is not registered (AP1), so every eviction is a no-op. The key mismatch AP2 still applies (`GetAccountByIdQuery:<id>` vs `auth:account:id:<id>`). Delete the evictions or build caching properly, together.

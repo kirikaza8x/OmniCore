@@ -1,7 +1,7 @@
 # Application services. Everything the services share is defined once in the x- blocks below; a service only lists
 # what is different about it (its image, port, database, and its own JWT settings).
 #
-# To add a service: run backend/c#/scripts/scaffold.py (docs/new-service.md), or copy `user-api`, change the build path, container name, port, database name and Redis
+# To add a service: run backend/c#/scripts/scaffold.py (docs/how-to/new-service.md), or copy `user-api`, change the build path, container name, port, database name and Redis
 # instance name; add its database to scripts/init-dbs.sql and a route in nginx/nginx.conf.
 
 # Settings every service reads (all come from .env; defaults are the safe values).

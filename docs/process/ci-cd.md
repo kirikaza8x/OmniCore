@@ -42,30 +42,17 @@ fails when a selected job failed or was cancelled. A docs-only change does not s
 produced for it. If branch protection requires a check on every PR, either exempt docs-only PRs or add a separate
 always-on docs check; do not require individual backend jobs, because the scoped jobs are skipped on purpose.
 
-## Plan first, then code and docs
+## CI rules for agents
+Never a sleep/poll loop. Check the run **once per push**, after other useful work; if it is `in_progress`, carry on and look again at the next natural point.
 
-Every non-trivial change starts with a Markdown plan under [`docs/plans/`](plans/README.md); the workflow is in
-[workflow.md](workflow.md). Agents read the plan before editing, update it when scope changes, and update the affected
-docs in the same change. This keeps parallel sessions from inventing different designs.
-
-Claude hands junior work to OpenCode through a task issue, not by chat polling. The shared protocol and agent
-start commands are in [opencode.md](opencode.md#claude-to-opencode-handoff).
-
-## Agent rule after a push
-Never a sleep/poll loop. Behaviour depends on the CI mode below:
-
-- `auto` (current): check the run once per push, after other useful work; carry on if it is `in_progress`. Only `completed` + `success` is green. A `cancelled` run (superseded by a newer push) is not a failure: re-run or push again.
-- `manual`: push, end the turn with the commit id and ask for the result.
-
-Either way: never call an unseen run "verified"; say "pushed; CI awaited". A developer saying "CI passed" counts as shown.
-
-## CI mode
-
-`auto` (default since 2026-11-24): the agent checks the run itself, once per push, and fixes failures without being asked; `manual`: push, stop, the developer reports. The developer switches by saying so. Details and rules: `CLAUDE.md`, "Building and CI hand-off".
+- **Mode `auto`** (default since 2026-11-24): the agent checks the run itself and fixes failures without being asked. **Mode `manual`** (developer says so): push, stop, the developer reports the result.
+- Only a `completed` run with `conclusion: success` is green. A `cancelled` run (superseded by a newer push) is not a failure: re-run or push again.
+- Say "CI green" only for a run seen completed with success, or reported by the developer. Otherwise "pushed, CI awaited".
+- The change workflow (plan first, review, merge) is in [workflow.md](workflow.md).
 
 ## Reading a reported failure
 
-When the developer says CI failed, the agent finds the failure itself with the commands below and does not ask for a paste. Order: runs for the head sha -> jobs (find the failed one) -> annotations. Fix, push once, stop. Only if the annotations are empty or unreachable does the agent ask for the error text. (A Docker or local build error the developer pastes is used as given.)
+When CI fails, the agent finds the failure itself with the commands below and does not ask for a paste. Order: runs for the head sha -> jobs (find the failed one) -> annotations. Fix, push once, stop. Only if the annotations are empty or unreachable does the agent ask for the error text. (A Docker or local build error the developer pastes is used as given.)
 
 Use the public API (no token needed):
 
@@ -79,13 +66,7 @@ Compiler errors and integration-test failure text arrive as annotations. Job sum
 readable without a token. Do not download logs; read the annotations first.
 
 ## Token cost
+Every poll is a tool call whose result is billed again on later turns, so one push plus one check is the intended path.
 
-Every poll is a tool call. Its result is added to the conversation context and is billed again as input on later
-turns. A long `sleep` also costs a call, and repeated "is it done yet" checks cost more than one. One push plus one
-reported result is the intended path.
-
-## OpenCode junior agent
-
-`opencode.yml` screens and validates a patch before publishing it. The `publish` job pushes `opencode/<run>`, opens a
-**draft** PR and starts `backend.yml` / `frontend.yml` on that branch. The agent job does not wait for those runs either.
-The reviewer reads the diff and reports the CI result; green CI alone is not a reason to merge.
+## OpenCode branches
+See [opencode.md](opencode.md). Its `publish` job pushes `opencode/<role>-<task>-<run>` and starts `backend.yml` / `frontend.yml` there; green CI alone is not a reason to merge.

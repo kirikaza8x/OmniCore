@@ -27,7 +27,7 @@ How the event is produced: `Account.Create` raises `AccountCreatedDomainEvent`; 
 **Consume it in another service:** reference this project, add `public sealed class OnAccountRegistered : IntegrationEventHandler<AccountRegisteredIntegrationEvent>` in that service's Application layer (the Shared handler scan registers it), and make the queue/consumer group name service-specific first (I3).
 
 ## Known gaps
-Ids from `docs/repo-check.md`; new ones (`AC1`, `AC2`) are added there in the same commit.
+Ids from `docs/planning/repo-check.md`; new ones (`AC1`, `AC2`) are added there in the same commit.
 - **C1** There is no event versioning or schema check (shared kernel finding).
 - **I3** Queue and consumer-group names are not service-scoped, which matters as soon as a second service subscribes.
 - **AC1 (new, low)** Only one event exists. Account changes other services will care about (e-mail changed, account deactivated or deleted, role changed) have no contract, so a future User/Tenant service cannot stay in sync. Add them with the matching Account features (AA4), before the User service is built.

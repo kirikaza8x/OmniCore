@@ -22,7 +22,7 @@ All routes are under `/api/v1/auth` (built by `AuthRoutes` / `RoleRoutes` from `
 | `PUT /roles/{id:guid}` | `UpdateRoleEndpoint` | `Admin`, `SuperAdmin` | `UpdateRoleCommand` | 200 / 404 / 409 |
 | `POST /roles/assign` | `AssignRoleToAccountEndpoint` | `Admin`, `SuperAdmin` | `AssignRoleToAccountCommand` | 200 / 404 |
 | `POST /roles/remove` | `RemoveRoleFromAccountEndpoint` | `Admin`, `SuperAdmin` | `RemoveRoleFromAccountCommand` | 200 / 404 |
-| `GET /.well-known/jwks.json` (no prefix) | `JwksEndpoint` | anonymous, hidden from Swagger | reads `JwtKeySet` | public signing keys, cacheable 5 min (see [docs/auth-tokens.md](../../../../docs/auth-tokens.md)) |
+| `GET /.well-known/jwks.json` (no prefix) | `JwksEndpoint` | anonymous, hidden from Swagger | reads `JwtKeySet` | public signing keys, cacheable 5 min (see [docs/reference/auth-tokens.md](../../../../docs/reference/auth-tokens.md)) |
 | `GET /health` | mapped in `Program.cs` | anonymous | | 200 when the process is up (no database or broker probe, A18) |
 
 `DeleteRoleEndpoint.cs` exists but is fully commented out, so roles cannot be deleted.
@@ -58,11 +58,11 @@ All routes are under `/api/v1/auth` (built by `AuthRoutes` / `RoleRoutes` from `
 **Run the API on its own:** `cd infra/docker && cp .env.example .env && docker compose up -d --build auth-api postgres rabbitmq redis minio` (full stack still unverified, see `CLAUDE.md`).
 
 ## Known gaps
-Ids from `docs/repo-check.md`; new ones (`AA1`..`AA5`) are added there in the same commit.
+Ids from `docs/planning/repo-check.md`; new ones (`AA1`..`AA5`) are added there in the same commit.
 - **AA1 (new, medium)** The default is open: there is no authorization fallback policy, so an endpoint that forgets `RequireAuthorization()` is public. Today every non-public endpoint has it, but nothing enforces it. Set a `FallbackPolicy` that requires an authenticated user and mark the public endpoints with `AllowAnonymous()` explicitly.
 - **AA2 (new)** `CreateRoleEndpoint` calls `result.ToCreated("Role created successfully")`, which binds the text to the `uri` parameter of the overload, so the 201 response's `Location` header is the message, not a URL. Use the route-name overload (`ToCreated("GetRoleById", r => new { id = r.Id }, "...")`) and name the route.
 - **AA3 (new)** `LogoutEndpoint` is anonymous: whoever holds a refresh token can end that session (acceptable), but nothing limits calls to it and it is not tied to the caller's access token. Compare with the logout handler in `Auth.Application/README.md`.
-- **AA4 (new)** No endpoints for password change or reset, e-mail confirmation, MFA, external (Google) login, session list/revoke, account deactivation, or role deletion, although the domain has entities for most of them (`SecurityToken`, `MfaMethod`, `ExternalLogin`, `UserSession`). See `docs/entities.md` and the roadmap.
+- **AA4 (new)** No endpoints for password change or reset, e-mail confirmation, MFA, external (Google) login, session list/revoke, account deactivation, or role deletion, although the domain has entities for most of them (`SecurityToken`, `MfaMethod`, `ExternalLogin`, `UserSession`). See `docs/reference/entities.md` and the roadmap.
 - **AA5 (new)** Inconsistent request binding: public endpoints bind the MediatR command from the body, admin endpoints bind a separate request DTO and build the command. Choose one style.
 - **A15** There is no first admin account: nothing creates an `Admin`/`SuperAdmin` user, so every admin endpoint is unreachable until a role is assigned by hand in the database.
 - **A9** The login errors tell "account not found", "inactive" and "wrong password" apart, which allows account enumeration (owner decision pending).

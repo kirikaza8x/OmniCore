@@ -25,7 +25,7 @@ Registration order (a service calls this first, then adds its own DbContext, see
 | `RedisConfig` | `Redis` | `Host` | `Port` 6379, `Password`, `InstanceName` `OmniCore_` |
 | `MemoryCacheConfig` | `MemoryCache` | none | `DefaultExpirationMinutes` 30 (1-1440), `SizeLimit`, `CompactionPercentage` 0.05, `ExpirationScanFrequencySeconds` 60 |
 | `StorageConfig` | `Storage` | `Endpoint`, `AccessKey`, `SecretKey`, `BucketName` | `Region` us-east-1, `UseSSL` true, `PublicUrl` |
-| `JwtConfig` | `Jwt` | `Issuer`, `Audience`, and one of `Secret` / `PrivateKeyPem` / `JwksUrl` | `ExpiryMinutes` 15, `RefreshTokenExpiryDays` 7, `MaxActiveSessions` 10. Full explanation: [docs/auth-tokens.md](../../../../docs/auth-tokens.md) |
+| `JwtConfig` | `Jwt` | `Issuer`, `Audience`, and one of `Secret` / `PrivateKeyPem` / `JwksUrl` | `ExpiryMinutes` 15, `RefreshTokenExpiryDays` 7, `MaxActiveSessions` 10. Full explanation: [docs/reference/auth-tokens.md](../../../../docs/reference/auth-tokens.md) |
 | `CorsConfig` | `Cors` | none | `AllowedOrigins` (array), `AllowAnyOrigin` false |
 | `RateLimitingConfig` | `RateLimiting` | none | `GlobalPolicy`, `Policies:<name>:PermitLimit/WindowSeconds/QueueLimit` (100 / 60 / 10) |
 | `QdrantConfig` | `Qdrant` | none (Host defaults to localhost) | `Port` 6334, `Collections`, `Retry`. No code uses it yet |
@@ -74,7 +74,7 @@ Registration order (a service calls this first, then adds its own DbContext, see
 | `Middleware/CorrelationIdMiddleware`, `Tracing/CorrelationIdAccessor` | Reads or creates `X-Correlation-ID` and echoes it. |
 | `Middleware/DeviceIdMiddleware` | Reads or creates `X-Device-ID`, stores it in `HttpContext.Items`, echoes it. |
 | `Factories/DesignTimeDbContextFactoryBase<T>` | Base for `dotnet ef`: builds the DbContext from `Database__*` environment variables (Npgsql, snake_case, history table in the service schema). |
-| `Security/JwtKeySet` | RS256/HS256 key handling and JWKS fetch/cache: [docs/auth-tokens.md](../../../../docs/auth-tokens.md). |
+| `Security/JwtKeySet` | RS256/HS256 key handling and JWKS fetch/cache: [docs/reference/auth-tokens.md](../../../../docs/reference/auth-tokens.md). |
 
 ## Depends on / used by
 - Projects: `Shared.Application`, `Shared.Domain`. Frameworks/packages: ASP.NET Core shared framework, EF Core 9 + Npgsql, EFCore.BulkExtensions, EFCore.NamingConventions, MassTransit 8.3.6 (EF outbox, RabbitMQ, Kafka), Quartz 3.15, StackExchange Redis cache, AWSSDK.S3, UAParser, System.Linq.Dynamic.Core, Scrutor, Microsoft.AspNetCore.Authentication.JwtBearer (for `JwtKeySet`).
@@ -97,7 +97,7 @@ Registration order (a service calls this first, then adds its own DbContext, see
 **Add a data seeder:** implement `IDataSeeder` (see `Auth.Infrastructure/Persistence/seeds/RoleSeeder.cs`); `AddDataSeeders(assembly)` registers it and `UseAuthInfrastructureAsync(seedData: true)` runs it after the migrations.
 
 ## Known gaps
-Ids are from `docs/repo-check.md`; new ones (`I1`..`I9`) are added there in the same commit.
+Ids are from `docs/planning/repo-check.md`; new ones (`I1`..`I9`) are added there in the same commit.
 - **I1 (new, latent, medium)** `ApplyDynamicFilters` and `ApplyDynamicSorting` paste the client-supplied `Field` (and the filter `Logic`) straight into a Dynamic LINQ string. A caller could filter or sort on any property of the entity graph (for example `PasswordHash.Value`, one prefix at a time) or inject `or` clauses. A parse error is swallowed and the **unfiltered** query is returned. Nothing exposes `AdvancedPagedQuery` yet, but fix it (allow-list of fields per query) before the first endpoint does. `PagedQuery.SortColumn` has the same property.
 - **I2 (new)** `CacheService.RemoveByPrefixAsync` searches Redis for `<prefix>*`, but the Redis cache stores keys as `<InstanceName><key>` (`OmniCore_` or `OmniCore_Auth_`), so it matches nothing. Nobody calls it yet.
 - **I3 (fixed, docs stale in repo-check)** Queue and consumer-group names are now service-scoped: RabbitMQ uses `KebabCaseEndpointNameFormatter(serviceName, ...)` and Kafka uses a service-prefixed group id. Two services that handle the same event receive their own copy.

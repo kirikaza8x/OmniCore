@@ -75,7 +75,7 @@ Registered in `AddSharedApplication`, outermost first:
 **Expose a new cross-cutting service**: add the interface here, the implementation in `Shared.Infrastructure/Service/...`, register it in `AddSharedInfrastructure`.
 
 ## Known gaps
-Ids from `docs/repo-check.md`; new ones (`AP1`..) are added there in the same commit.
+Ids from `docs/planning/repo-check.md`; new ones (`AP1`..) are added there in the same commit.
 - **S6** `CachingBehavior` is not registered. **AP1 (new)**: it could not work even if it were. Its constraint is `TRequest : ICacheableQuery<TResponse>` with `TResponse : Result`, but a query like `GetAccountByIdQuery : ICacheableQuery<AccountResponse>` is an `IRequest<Result<AccountResponse>>`, so for the pipeline `TResponse` is `Result<AccountResponse>` and the constraint can never be satisfied. It would also try to cache a `Result<T>` object, which has no public constructor to deserialize from.
 - **AP2 (new)** Cache invalidation keys do not match query keys: `GetAccountByIdQuery` uses `CacheKeyGeneratorHelper.For<...>` (`GetAccountByIdQuery:<id>`), while `AccountCacheInvalidationEventHandler` removes `auth:account:id:<id>`. Fix both together when caching is turned on.
 - **S12** `ITransactionalCommand` is unused; every command saves once at the end with no wrapping transaction.

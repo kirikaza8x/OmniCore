@@ -86,7 +86,7 @@ Settings live in environment variables; `appsettings*.json` are git-ignored (S11
 - A new template means a renderer case plus unit tests; never store rendered bodies or secrets in the log.
 - Add a column and its migration in one commit, then regenerate the model snapshot with `dotnet ef`.
 
-## Known problems, by project (full text in `docs/repo-check.md`)
+## Known problems, by project (full text in `docs/planning/repo-check.md`)
 
 | Project | Ids | Headlines |
 |---|---|---|

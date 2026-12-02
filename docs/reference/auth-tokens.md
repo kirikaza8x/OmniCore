@@ -1,6 +1,6 @@
 # Auth tokens: how they work and why they are built this way
 
-Plain-language companion to [ADR 0003](decisions/0003-auth-token-hardening.md). Written because the owner delegated
+Plain-language companion to [ADR 0003](../decisions/0003-auth-token-hardening.md). Written because the owner delegated
 the decisions ("your call") and asked for the reasons. Status of each part is marked **done** (built and green in CI,
 2026-11-20) or **planned**. Updated 2026-11-23.
 
@@ -100,4 +100,4 @@ new link at `POST /api/v1/auth/email/verify/resend` (always 200). A SuperAdmin c
 
 ## Not covered here
 Account lockout (A8) is still open. Generic login errors (A9) and the first admin account (A15) were fixed on
-2026-11-23; see [repo-check.md](repo-check.md).
+2026-11-23; see [repo-check.md](../planning/repo-check.md).

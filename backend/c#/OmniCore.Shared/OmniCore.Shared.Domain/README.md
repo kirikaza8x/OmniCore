@@ -86,8 +86,8 @@ Pass it to `repository.ListAsync(new ActiveOrdersSpec())`.
 `return Error.Conflict("Order.AlreadyPaid", "The order is already paid.");` (implicit conversion to `Result`), and the Api layer turns it into a 409.
 
 ## Known gaps
-Verified in the code. Ids are the ones in `docs/repo-check.md`; "new" ones are added there as `D1`..`D6` in the same commit.
-- **D1 (new)** `ISoftDeletable` is only `IsActive`. `AuditableEntityInterceptor` turns a hard delete into `IsActive = false` and sets `IsActive = true` on every added entity, but `Account` also has its own `IsDeleted` / `DeletedAtUtc` that the interceptor never touches. "Deactivated" and "deleted" are one flag in the interface and two in the entity. Entities and interface should agree (see `docs/entities.md`).
+Verified in the code. Ids are the ones in `docs/planning/repo-check.md`; "new" ones are added there as `D1`..`D6` in the same commit.
+- **D1 (new)** `ISoftDeletable` is only `IsActive`. `AuditableEntityInterceptor` turns a hard delete into `IsActive = false` and sets `IsActive = true` on every added entity, but `Account` also has its own `IsDeleted` / `DeletedAtUtc` that the interceptor never touches. "Deactivated" and "deleted" are one flag in the interface and two in the entity. Entities and interface should agree (see `docs/reference/entities.md`).
 - **D2 (new)** `PagedQuery.SortColumn` defaults to `"CreatedAt"`, but entities that are not `IAuditableEntity` (for example `Role`) have no such column, so a default-sorted paged query on them would fail or be ignored depending on how Infrastructure resolves the column.
 - **D3 (new)** `IDomainEvent : INotification` ties the Domain project to MediatR. Harmless today (the dispatcher also uses MediatR) but it is the one framework dependency in an otherwise pure layer.
 - **D4 (new)** Namespaces do not match folders: `Data/Repositories` and `Data/UnitOfWork` declare `...Domain.Repositories`, `Data/Specifications` declares `...Domain.Specifications`, `ValueObject/ValueObject.cs` declares `...Domain.ValueObject` while the other value objects declare `...Domain.ValueObjects`, and `OmniCoreApplicationException` (in `Abstractions/`) declares `OmniCore.Shared.Application.Exceptions`. This confuses `using` lines and IDE navigation.
@@ -95,4 +95,4 @@ Verified in the code. Ids are the ones in `docs/repo-check.md`; "new" ones are a
 - **D6 (new)** Dead code: `Guard`, `DomainException`, `OmniCoreApplicationException`, `Address`, `Money`, `DateRange`, `ITenantScoped`/`TenantEntity` are not referenced by any service. Keep only what ADR 0001 (tenancy) or a real feature needs.
 - `TenantId` is a struct, so `default(TenantId)` has a `null` `Value` and bypasses the constructor check; `Specification` supports a single order-by only (no `ThenBy`); `DomainPagedResult.Empty` hard-codes page 1 / size 10.
 - `Guard.AgainstNegative<T>` compares with `default!`, which throws a `NullReferenceException` for a reference-type `T` (works for numbers).
-- S10 (see `docs/repo-check.md`) concerns the sync `DispatchDomainEventsInterceptor`, which depends on `IDomainEvent` defined here.
+- S10 (see `docs/planning/repo-check.md`) concerns the sync `DispatchDomainEventsInterceptor`, which depends on `IDomainEvent` defined here.

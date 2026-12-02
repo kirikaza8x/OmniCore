@@ -20,7 +20,7 @@ the prod override (`ASPNETCORE_ENVIRONMENT`, hosts, CORS), the gateway route and
 ## 3. Fixed conventions
 - DI entry points: `AddXApplication()`, `AddXInfrastructure(config)`, `AddXApi(config)`, `UseXInfrastructureAsync()`.
 - Config classes derive from `ConfigBase` (a `SectionName`) and register with `AddConfig<T>()`; settings come from env vars only.
-- Own database and schema. EF migrations in the same commit as entity changes (generate in CI, see `docs/ci-cd.md`).
+- Own database and schema. EF migrations in the same commit as entity changes (generate in CI, see `docs/process/ci-cd.md`).
 - MassTransit: set `MessageBroker:ServiceName`, so queue names get a per-service prefix (without it two services
   consuming the same event collide on one queue).
 - Handlers go through MediatR; `UnitOfWorkBehavior` saves only on success. A handler that must persist on a failure
@@ -33,7 +33,7 @@ the prod override (`ASPNETCORE_ENVIRONMENT`, hosts, CORS), the gateway route and
 
 ## 4. Tests and docs
 Domain unit tests, handler tests with substitutes, and one Testcontainers integration project (runs alone: RabbitMQ
-binds port 5672). Add layer READMEs, a row in `docs/layers.md`, `docs/architecture.md`, `README.md`, the roadmap, and
+binds port 5672). Add layer READMEs, a row in `docs/guide/code-map.md`, `docs/guide/architecture.md`, `README.md`, the roadmap, and
 `CLAUDE.md` progress. Push once, then wait for the developer's CI report (`CLAUDE.md`, "Building and CI hand-off").
 
 Worked example: `OmniCore.Services.Notification` (channels abstraction, templates, dedup, delivery log).

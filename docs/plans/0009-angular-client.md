@@ -23,7 +23,7 @@ Reach feature parity with `frontend/web` in `frontend/angular`: sign in, registe
 3. **Step 3, auth features:** login, register, forgot/reset, verify, resend, route guard, HTTP error mapping from problem details.
 4. **Step 4, profile features:** profile, avatar, settings (theme applied), addresses, tenant switcher.
 5. **Step 5, Docker:** multi-stage image (node build, dotnet publish), `docker-compose.angular.yml` profile `angular`, gateway-smoke check.
-6. Docs in the same change as each step: `frontend/angular/README.md`, root `README.md`, `CLAUDE.md`, `docs/architecture.md`, `docs/layers.md`, `docs/roadmap.md`, `infra/docker/README.md`.
+6. Docs in the same change as each step: `frontend/angular/README.md`, root `README.md`, `CLAUDE.md`, `docs/guide/architecture.md`, `docs/guide/code-map.md`, `docs/planning/roadmap.md`, `infra/docker/README.md`.
 7. CI: `frontend` (adds `angular` job) and `backend` (BFF) must be green per step.
 
 ## Risks

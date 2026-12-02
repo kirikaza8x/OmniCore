@@ -38,7 +38,7 @@ Arrows point inward. `Auth.Api` is the only project nothing else references. Aut
 1. Validator (username 3-30, e-mail, strong password). 2. Handler checks uniqueness, hashes the password (BCrypt, cost 12), `Account.Create` raises `AccountCreatedDomainEvent`, adds the first refresh token. 3. The unit-of-work behaviour saves. During the save the interceptor dispatches the event: the default role `User` is attached and `AccountRegisteredIntegrationEvent` goes to the MassTransit outbox, all in one transaction. 4. Response: access token (JWT) + refresh token.
 
 **Refresh (the security core, ADR 0003)**
-1. The presented token is hashed (SHA-256) and looked up by hash; the account is loaded with its tokens and roles. 2. `Account.RotateRefreshToken`: an unknown or expired token fails; a **revoked** token being presented again means theft, so every session is revoked and saved explicitly even though the result is a failure. 3. Otherwise the old token is revoked, a new one issued and a new JWT signed with the current roles. 4. Two parallel refreshes of the same token cannot both win: Postgres `xmin` is the concurrency token, the loser gets 409/401. Details and the reasons for each choice: [docs/auth-tokens.md](../../../docs/auth-tokens.md).
+1. The presented token is hashed (SHA-256) and looked up by hash; the account is loaded with its tokens and roles. 2. `Account.RotateRefreshToken`: an unknown or expired token fails; a **revoked** token being presented again means theft, so every session is revoked and saved explicitly even though the result is a failure. 3. Otherwise the old token is revoked, a new one issued and a new JWT signed with the current roles. 4. Two parallel refreshes of the same token cannot both win: Postgres `xmin` is the concurrency token, the loser gets 409/401. Details and the reasons for each choice: [docs/reference/auth-tokens.md](../../../docs/reference/auth-tokens.md).
 
 ## Tokens and keys at a glance
 - Access token: JWT, RS256 (key from `Jwt__PrivateKeyPem`, public keys at the JWKS endpoint, validators fetch them); HS256 only while the legacy `Jwt__Secret` is set (cut-over steps in `infra/docker/.env.example`). Short lived; roles are baked in, so role changes apply at the next refresh.
@@ -55,7 +55,7 @@ All from environment variables (compose), validated at startup. Shared sections:
 - A schema or token-format change needs an ADR first; an entity change and its migration go in one commit.
 - No secrets in code, logs, events or the cache. No password hash in Redis (fixed), refresh tokens only hashed.
 
-## Known problems, by project (full text in `docs/repo-check.md`)
+## Known problems, by project (full text in `docs/planning/repo-check.md`)
 | Project | Ids | Headlines |
 |---|---|---|
 | Api | AA1-AA5, A9, A15, A18 | no authorization fallback policy; `Location` header bug on role creation; most account features have no endpoint (password reset, MFA, Google login, sessions, deactivate); no first admin |
@@ -69,4 +69,4 @@ All from environment variables (compose), validated at startup. Shared sections:
 2. **AA1** (fallback authorization policy) and **A15** (first-admin bootstrap, ADR needed), then **AN1** (register/default role).
 3. **AI1** (case-insensitive username; migration first checks duplicates, ADR needed).
 4. **AA2**, **AI4**, **AN6**, **AN8** (small clean-ups and an audit trail).
-5. The entity review (`docs/entities.md`): `UserSession` (AI2), soft delete (D1/AD3/AI3), event contracts (AC1/AD2), then new features (AA4).
+5. The entity review (`docs/reference/entities.md`): `UserSession` (AI2), soft delete (D1/AD3/AI3), event contracts (AC1/AD2), then new features (AA4).

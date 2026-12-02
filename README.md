@@ -2,22 +2,21 @@
 
 OmniCore is a modular, service-oriented backend with Docker infrastructure and two web clients: **Angular** (`frontend/angular`, primary, ADR 0013) and Next.js
 (`frontend/web`, kept, ADR 0005). **Only the C# (.NET 9) backend exists today**; services in other languages (for example the Python `owl_editor` service) are planned, see
-[docs/integrations/owl-editor.md](docs/integrations/owl-editor.md).
+[docs/planning/owl-editor-integration.md](docs/planning/owl-editor-integration.md).
 
-**Status:** working prototype, not production-ready. All three backend services (Auth, User, Notification) build in CI and have automated unit and integration tests; integration tests use Postgres and RabbitMQ testcontainers. The local Compose stack was smoke-tested on 2026-11-25; all three APIs and required infrastructure reported healthy. Build cache rationale is recorded in [ADR 0012](docs/decisions/0012-dotnet-nuget-build-cache.md). See [docs/repo-check.md](docs/repo-check.md) for the numbered findings and [docs/roadmap.md](docs/roadmap.md) for the plan.
+**Status:** working prototype, not production-ready. All three backend services (Auth, User, Notification) build in CI and have automated unit and integration tests; integration tests use Postgres and RabbitMQ testcontainers. The local Compose stack was smoke-tested on 2026-11-25; all three APIs and required infrastructure reported healthy. Build cache rationale is recorded in [ADR 0012](docs/decisions/0012-dotnet-nuget-build-cache.md). See [docs/planning/repo-check.md](docs/planning/repo-check.md) for the numbered findings and [docs/planning/roadmap.md](docs/planning/roadmap.md) for the plan.
 
 ## Documentation
 | Doc | What is in it |
 |---|---|
-| [docs/architecture.md](docs/architecture.md) | services, layers, request path, messaging, runtime layout (with a diagram) |
-| [docs/repo-check.md](docs/repo-check.md) | numbered findings from a repo check, each tagged with the roadmap phase that fixes it |
-| [docs/roadmap.md](docs/roadmap.md) | the phased checklist (the coding path) |
-| [docs/ci-cd.md](docs/ci-cd.md) | path-filtered workflows, selective jobs, and the agent push-and-hand-off rule (no CI polling) |
-| [docs/workflow.md](docs/workflow.md) | plan-first change workflow: plan, code, docs in the same change |
-| [docs/plans/](docs/plans/README.md) | one Markdown plan per non-trivial change |
-| [docs/opencode.md](docs/opencode.md) | free-model OpenCode junior agent and its roles |
-| [docs/integrations/owl-editor.md](docs/integrations/owl-editor.md) | how the Python `owl_editor` service would plug in |
-| `docs/decisions/` | architecture decision records (ADRs), including [NuGet cache isolation for parallel Docker builds](docs/decisions/0012-dotnet-nuget-build-cache.md) |
+| [docs/README.md](docs/README.md) | index of all docs, grouped by folder |
+| [docs/guide/](docs/guide/) | [architecture](docs/guide/architecture.md) (services, request path, messaging), [code map](docs/guide/code-map.md), [walkthrough](docs/guide/walkthrough.md) |
+| [docs/reference/](docs/reference/) | [entities](docs/reference/entities.md), [integration events](docs/reference/events.md), [auth tokens](docs/reference/auth-tokens.md) |
+| [docs/how-to/](docs/how-to/) | [add a service](docs/how-to/new-service.md), [observability stack](docs/how-to/observability.md) |
+| [docs/process/](docs/process/) | [change workflow](docs/process/workflow.md), [CI/CD and agent rules](docs/process/ci-cd.md), [OpenCode junior agent](docs/process/opencode.md) |
+| [docs/planning/](docs/planning/) | [roadmap](docs/planning/roadmap.md), [repo-check findings](docs/planning/repo-check.md), [owl editor idea](docs/planning/owl-editor-integration.md) |
+| [docs/decisions/](docs/decisions/) | ADRs, including [NuGet cache isolation](docs/decisions/0012-dotnet-nuget-build-cache.md) |
+| [docs/plans/](docs/plans/README.md), [docs/changelog.md](docs/changelog.md) | one plan per change; what changed and when |
 
 ## Repository structure
 ```
@@ -33,7 +32,7 @@ backend/c#/
     .Api  .Application  .Domain  .Infrastructure  .Contracts
   scripts/shells/                    scaffold_service.ps1, add-migration.ps1, remove_service.ps1, run.ps1
 infra/docker/                        docker-compose.{database,infra,services,gateway}.yml, nginx/, scripts/init-dbs.sql
-docs/                                documentation (see the table above)
+docs/                                guide, reference, how-to, process, planning, decisions, plans (docs/README.md)
 ```
 Planned, **not in the repo yet** (git does not track empty folders): language folders for
 Python / Rust / Go / Java / C++. Shared contracts live in `backend/c#/OmniCore.Shared/OmniCore.Shared.Contracts`.

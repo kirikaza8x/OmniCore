@@ -16,7 +16,7 @@ The web layer every service host reuses: one call to wire Carter endpoints, JWT 
 ### `Extensions/`
 | File | What it does |
 |---|---|
-| `JwtAuthenticationExtensions.AddJwtAuthentication` | JwtBearer with issuer, audience, signing key and lifetime validation (`ClockSkew = 0`), keys and allowed algorithms from `JwtKeySet` (RS256 via JWKS, HS256 only while `Jwt__Secret` is set: see [docs/auth-tokens.md](../../../../docs/auth-tokens.md)). 401 and 403 are written as `ProblemDetails` through the `Result` pattern (`Authentication.Failed`, `Authorization.Failed`). Registers `JwtKeySet` as a singleton. |
+| `JwtAuthenticationExtensions.AddJwtAuthentication` | JwtBearer with issuer, audience, signing key and lifetime validation (`ClockSkew = 0`), keys and allowed algorithms from `JwtKeySet` (RS256 via JWKS, HS256 only while `Jwt__Secret` is set: see [docs/reference/auth-tokens.md](../../../../docs/reference/auth-tokens.md)). 401 and 403 are written as `ProblemDetails` through the `Result` pattern (`Authentication.Failed`, `Authorization.Failed`). Registers `JwtKeySet` as a singleton. |
 | `AuthorizationExtensions.RequireRoles(params string[])` | `builder.RequireRoles("Admin")` = `RequireAuthorization` with a role policy. |
 | `CarterExtensions.AddCarterWithAssemblies` | Finds every non-abstract `ICarterModule` in the given assemblies and registers them. |
 | `SwaggerExtensions` | Swashbuckle document `v1` with a Bearer security scheme; in `UseSwaggerDocumentation` also `UseForwardedHeaders(XForwardedFor | XForwardedProto)` (only when Swagger is on), Swagger UI at `/swagger`. |
@@ -69,7 +69,7 @@ public sealed class GetThingEndpoint : ICarterModule
 **Return a new error kind:** create `Error.Conflict("Thing.Exists", "...")` in the domain; the status code follows its `ErrorType` automatically.
 
 ## Known gaps
-Ids from `docs/repo-check.md`; new ones (`W1`..`W7`) are added there in the same commit.
+Ids from `docs/planning/repo-check.md`; new ones (`W1`..`W7`) are added there in the same commit.
 - **W1 (new, medium)** `UseRateLimiter` runs **before** `UseAuthentication`, so `BuildPartitionKey` never sees a user id and always falls back to the remote IP. Together with S2 (the IP is the gateway's) every client shares one bucket per policy. Move `UseRateLimiter` after `UseAuthentication` and fix the client IP first.
 - **W2 (new)** The named policies are registered but nothing applies them (`RequireRateLimiting` is not used anywhere); only the global policy limits requests. Credential endpoints are protected only by the gateway's `limit_req` (ADR 0002).
 - **S2** `UseForwardedHeaders` exists only inside `UseSwaggerDocumentation`, so with Swagger off (production) the service sees the nginx address; it would also need `KnownNetworks` for the Docker network, otherwise forwarded headers from the gateway are ignored.

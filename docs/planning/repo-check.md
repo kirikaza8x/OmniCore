@@ -53,7 +53,7 @@ change that still needs `dotnet build` and a smoke test by the owner. Status: **
 ### Findings from the per-layer READMEs (`README.md` in each project; started 2026-11-21)
 | # | Sev | Finding | Status |
 |---|---|---|---|
-| D1 | medium | `ISoftDeletable` is only `IsActive`; `AuditableEntityInterceptor` turns a hard delete into `IsActive = false`, while `Account` also has `IsDeleted` / `DeletedAtUtc` that nothing sets through the interceptor. Two meanings (inactive vs deleted) share one flag | open, see `docs/entities.md` |
+| D1 | medium | `ISoftDeletable` is only `IsActive`; `AuditableEntityInterceptor` turns a hard delete into `IsActive = false`, while `Account` also has `IsDeleted` / `DeletedAtUtc` that nothing sets through the interceptor. Two meanings (inactive vs deleted) share one flag | open, see `docs/reference/entities.md` |
 | D2 | low | `PagedQuery.SortColumn` defaults to `"CreatedAt"`; entities that are not `IAuditableEntity` (e.g. `Role`) have no such column | open |
 | D3 | low | `IDomainEvent : INotification` ties Shared.Domain to MediatR | open, accepted for now |
 | D4 | low | Namespaces do not match folders (`Data/Repositories` -> `...Domain.Repositories`, `ValueObject` vs `ValueObjects`, `OmniCoreApplicationException` is in Domain's `Abstractions/` but declares `...Application.Exceptions`) | open |
@@ -189,7 +189,7 @@ New findings from re-reading the Shared infrastructure, storage, gateway and com
 | SH2 | high (latent) | `ApplyDynamicFilters` / `ApplyDynamicSorting` put client-supplied field names straight into a Dynamic LINQ string: `PasswordHash.StartsWith("a") or Id` would have read any property one character at a time. No endpoint uses them yet | **fixed**: field must be a plain public property path on the entity, `Logic` only `and`/`or`; tests |
 | SH3 | low | `X-Device-ID` accepted any value (any length, control characters), then used by `CurrentUserService` and echoed in responses | **fixed**: 1-64 chars of `[A-Za-z0-9_-]`, else a new id; tests |
 | SH4 | low | (S13) Object keys kept a weakly sanitised client file name and an unsanitised folder | **fixed**: last path segment, `[A-Za-z0-9._-]`, max 100 chars; folder segments `[A-Za-z0-9_-]`; tests. Content-type trust is handled per use case (User avatar checks the file signature) |
-| SH5 | medium | The bucket policy created on first use makes **every** object in the bucket public (`s3:GetObject` on `bucket/*`); a later private upload would be world-readable | open, owner decision: public prefix only (`avatars/*`) or a second private bucket with presigned URLs (File/Media service in services-plan) |
+| SH5 | medium | The bucket policy created on first use makes **every** object in the bucket public (`s3:GetObject` on `bucket/*`); a later private upload would be world-readable | open, owner decision: public prefix only (`avatars/*`) or a second private bucket with presigned URLs (File/Media service in the roadmap backlog) |
 | SH6 | low | `JwtKeySet` fetches the JWKS synchronously while holding its lock: during an Auth outage with no cached keys, requests queue behind a 5 s timeout every 30 s | open |
 | SH7 | low | Invalid filter or sort input is ignored and the query runs unfiltered (fails open). Fine for list screens; do **not** use it to scope data by tenant or owner | open, documented |
 | SH8 | low | `KafkaExtensions` swallows type-load errors with a bare `catch { }` | open |

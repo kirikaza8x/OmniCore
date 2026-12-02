@@ -68,7 +68,7 @@ Domain only and is not mapped (ADR 0001 pending).
 - Auth owns username and e-mail; do not sync them here without a new Auth event.
 - Tenancy is not built before ADR 0001. An entity change and its migration go in one commit.
 
-## Known problems, by project (full text in `docs/repo-check.md`)
+## Known problems, by project (full text in `docs/planning/repo-check.md`)
 
 | Project | Ids | Headlines |
 |---|---|---|

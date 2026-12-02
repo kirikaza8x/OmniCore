@@ -3,7 +3,7 @@
 - Status: **accepted by delegation** (owner said "it is your call" for improving the User service); reversible, the service did not run before.
 - Date: 2026-11-22
 - Scope: `backend/c#/OmniCore.Services.User/**`
-- Related findings: U1, U2, U3, U5, U6, UD1-UD8, UA1-UA6, UI1 in `docs/repo-check.md`
+- Related findings: U1, U2, U3, U5, U6, UD1-UD8, UA1-UA6, UI1 in `docs/planning/repo-check.md`
 
 ## Context
 
