@@ -45,3 +45,11 @@ docker compose --profile aws-localstack up -d aws-emulator-localstack   # LocalS
 AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test aws s3 mb s3://demo
 ```
 Ideas that use it: point `Storage__Endpoint` at it instead of MinIO (same S3 API); switch MassTransit to the Amazon SQS/SNS transport as an experiment (not built); keep the JWT private key in Secrets Manager instead of an env var. Nothing in the code depends on it. In the cloud simulation the emulator sits on the private network only. Why Floci first: LocalStack's current image requires an account since 2026-03-23 ([LocalStack announcement](https://blog.localstack.cloud/localstack-single-image-next-steps/)); `localstack/localstack:4.12` is the last tag without it and is the fallback profile. Both image tags were chosen from documentation and are checked for existence by CI.
+
+## Azure emulator (optional)
+`docker-compose.azure.yml` adds Azurite, the Azure Storage emulator (Blob :10000, Queue :10001, Table :10002), under the `azure` profile, so you can practise the Azure CLI/SDK without an account:
+```bash
+docker compose --profile azure up -d azure-emulator
+az storage container create --name demo --connection-string "UseDevelopmentStorage=true"
+```
+It is **not** a MinIO replacement: the services' `Storage__*` settings speak S3, which the AWS emulator covers; Azurite speaks the Azure Blob API. It has no Service Bus, Key Vault, Entra ID or Cosmos DB (Microsoft ships separate, heavier emulators for Service Bus and Cosmos DB; not added). Never started here (no Docker daemon); the image tag is checked by CI.
