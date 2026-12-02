@@ -41,5 +41,8 @@ The sandbox has no NuGet access (403 for nuget.org; do not route around it), so 
 ## Junior agent
 OpenCode is the only junior agent: small, well-specified tasks (docs, tests, schemas, simple features) via an issue comment `/oc <role>: <task>`. It produces a branch `opencode/<role>-<task>-<run>`; read every line before merging with `git merge --no-ff`. It cannot touch `.github/`, `CLAUDE.md`, secrets or prod compose. Decide per task with the score in [docs/process/delegation.md](docs/process/delegation.md) (hard-no list, 0-10 rubric, one retry, then Claude takes over); cross-cutting or risky work (tenancy, migrations, auth) is always yours. See [docs/process/opencode.md](docs/process/opencode.md).
 
+## Mentoring
+The owner treats Claude as their senior and is learning Azure (AZ-900 for learning only, then AI-200). Read the progress in [docs/learning/azure-path.md](docs/learning/azure-path.md), guide and quiz the owner, and update it ([mentor protocol](docs/learning/azure-path.md#mentor-protocol)).
+
 ## Known issues and next steps
 Full list: [docs/planning/repo-check.md](docs/planning/repo-check.md); plan: [roadmap](docs/planning/roadmap.md). Owner-side items still open: make `ci-gate` the required check, generate `JWT_PRIVATE_KEY_PEM` and cut over from legacy HS256, drop the plain `token` column afterwards (A6), decide the MinIO image (F7) and whether the User service stays in compose.
