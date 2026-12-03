@@ -17,7 +17,7 @@ Each service has layers `Api / Application / Domain / Infrastructure / Contracts
 - Solution `backend/c#/OmniCore.slnx`; tests `backend/c#/tests/` (integration tests use Testcontainers, run one after the other because RabbitMQ binds 5672).
 - CI `.github/workflows/` (`backend.yml`, `frontend.yml`, OpenCode and cleanup workflows).
 - Compose, gateway, `.env.example` (placeholders are `CHANGE_ME`): `infra/docker/`. Settings come only from environment variables; `appsettings*.json` are git-ignored.
-- Scripts (PowerShell): `backend/c#/scripts/shells/`. New service: [docs/how-to/new-service.md](docs/how-to/new-service.md).
+- Docker menu (PowerShell 7): `pwsh infra/docker/scripts/stack.ps1` (choose presets/services/one cloud emulator; `-DryRun` prints commands). Scripts (PowerShell): `backend/c#/scripts/shells/`. New service: [docs/how-to/new-service.md](docs/how-to/new-service.md).
 - Web client: `npm run lint|typecheck|test|build` works in the sandbox (`frontend/web`, `frontend/angular`).
 
 ## Building and CI (agent sessions)

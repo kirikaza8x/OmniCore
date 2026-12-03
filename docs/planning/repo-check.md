@@ -198,6 +198,7 @@ New findings from re-reading the Shared infrastructure, storage, gateway and com
 | IF3 | low | GitHub Actions are pinned by tag (`@v4`), not by commit SHA | open |
 | IF4 | info | `init-dbs.sql` creates `omnicore_notification_db` for the Notification service, which now exists (was planned when this row was written) | note |
 | IF5 | low | Base images (`dotnet/sdk:9.0`, `aspnet:9.0`) are not pinned by digest | open |
+| IF7 | low | `auth-api`/`user-api` declare `kafka` as a required, healthy dependency although the default broker is RabbitMQ, so any run of the APIs also starts Kafka (JVM, slow, memory) | open, owner decision: put `kafka`/`kafka-ui` behind a profile and make the dependency `required: false`, started only when `MESSAGE_BROKER_PROVIDER=Kafka`; `stack.ps1` already lists Kafka explicitly in the `backend` preset so the change is one line there |
 
 ## Notification integration failures, 2026-11-23
 
