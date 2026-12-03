@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-03: Cosmos DB emulator
+- Compose profile `azure-cosmos` (Microsoft vNext image, HTTPS 8081, Data Explorer 1234, data volume), wired into `emulator.sh`, `stack.ps1`, the CI guard, `.env.example` and CLOUD-SIM.md. Tag is the documented `vnext-latest`; **never started** (no Docker daemon).
+
 ## 2026-12-03: Azure practice plan and Service Bus emulator
 - [learning/azure-path.md](learning/azure-path.md): practice plan (emulator first, real Azure for what no emulator covers), 12-lab backlog, credit-window strategy, readiness check; [learning/labs/](learning/labs/README.md) with lab template and a gap log (emulator vs real).
 - Compose profile `azure-servicebus` (Microsoft Service Bus emulator + SQL Edge, AMQP on host 5673, config in `infra/docker/azure/servicebus-config.json`), wired into `emulator.sh`, `stack.ps1`, the CI guard and `.env.example`. **Never started** (no Docker daemon), images unpinned `latest`, config checked only by structure against Microsoft's sample (their schema file could not be machine-validated).

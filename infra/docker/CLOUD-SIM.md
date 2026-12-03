@@ -49,6 +49,8 @@ The plain `docker compose --profile ... up -d <service>` commands in the section
 
 **Azure Service Bus emulator** (`azure-servicebus`, official Microsoft image + SQL Edge, about 2 GB RAM): set `AZURE_SERVICEBUS_ACCEPT_EULA=Y` (you accept Microsoft's license terms) and a strong `AZURE_SERVICEBUS_SQL_PASSWORD` in `.env`, then `./scripts/emulator.sh up azure-servicebus`. AMQP is on host port **5673** (RabbitMQ owns 5672); queues and topics are defined in `azure/servicebus-config.json`, and changes need a container restart. Connection string: `Endpoint=sb://localhost:5673;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;`. Limits (one namespace, no Entra ID, 1 h TTL, data lost on restart) are listed in [Microsoft's overview](https://learn.microsoft.com/en-us/azure/service-bus-messaging/overview-emulator). Images are unpinned (`latest`) and never started here.
 
+**Azure Cosmos DB emulator** (`azure-cosmos`, Microsoft's Linux vNext image, tag `vnext-latest`): `./scripts/emulator.sh up azure-cosmos`; gateway `https://localhost:8081` (HTTPS because the .NET and Java SDKs need it; trust the self-signed certificate), Data Explorer `http://localhost:1234`, health `http://localhost:8080/ready`. NoSQL API only; auth is not enforced and request units are not implemented ([Microsoft's limits](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux)). Data persists in a volume. Never started here.
+
 ## AWS emulator (optional)
 `docker-compose.aws.yml` adds a local AWS API on port 4566 (S3, SQS, SNS, SES, Secrets Manager) under a compose profile, so you can practise the AWS SDK/CLI without an account:
 ```bash

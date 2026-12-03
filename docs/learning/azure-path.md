@@ -49,7 +49,7 @@ Lab backlog (each is one file in [labs/](labs/README.md); keep them small, 1-3 h
 |---|---|---|
 | 01 | Blob + SAS with Azurite via `az` CLI and the .NET SDK (avatar upload path) | emulator |
 | 02 | Service Bus emulator: queue, topic and subscription, dead-letter, retry; send an OmniCore event through it in a spike | emulator |
-| 03 | Cosmos DB vNext emulator: documents, change feed, a vector query | emulator |
+| 03 | Cosmos DB vNext emulator (`emulator.sh up azure-cosmos`): documents, change feed, a vector query | emulator |
 | 04 | Azure Functions Core Tools: a queue-triggered function against Azurite | emulator |
 | 05 | Replay 01 and 02 on real Azure (storage account, Service Bus); fill the gap log | real |
 | 06 | Auth image to Container Registry, run on Container Apps with ingress and scaling rules | real |

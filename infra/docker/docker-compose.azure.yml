@@ -79,6 +79,35 @@ services:
     networks:
       - omnicore-network
 
+  # Azure Cosmos DB emulator, Linux "vNext" image (Microsoft): NoSQL API only, gateway mode, no auth enforcement,
+  # no request units. Practise documents, queries, change feed and the DiskANN vector index; test real auth, RUs and
+  # indexing policies on a real account (see docs/learning/azure-path.md and the gap log).
+  #
+  #   ./scripts/emulator.sh up azure-cosmos     (or: docker compose --profile azure-cosmos up -d azure-cosmos-emulator)
+  #   Gateway https://localhost:8081, Data Explorer http://localhost:1234, health http://localhost:8080/ready
+  # It serves HTTPS because the .NET and Java SDKs do not support the HTTP mode; the certificate is self-signed, so
+  # your client has to trust it (or disable certificate validation in a throwaway test, never in real code).
+  # The SDK still needs an account key, but the emulator does not check it. Data is kept in the volume below.
+  # The tag `vnext-latest` is the one Microsoft documents; never started here (no Docker daemon), compose render only.
+  azure-cosmos-emulator:
+    image: mcr.microsoft.com/cosmosdb/linux/azure-cosmos-emulator:vnext-latest
+    container_name: omnicore-azure-cosmos-emulator
+    restart: unless-stopped
+    profiles: [azure-cosmos]
+    environment:
+      PROTOCOL: https
+      ENABLE_TELEMETRY: "false"
+    ports:
+      - "${AZURE_COSMOS_PORT:-8081}:8081"
+      - "${AZURE_COSMOS_HEALTH_PORT:-8080}:8080"
+      - "${AZURE_COSMOS_EXPLORER_PORT:-1234}:1234"
+    volumes:
+      - azure-cosmos-data:/data
+    networks:
+      - omnicore-network
+
 volumes:
+  azure-cosmos-data:
+    name: omnicore-azure-cosmos-data
   azure-emulator-data:
     name: omnicore-azure-emulator-data
