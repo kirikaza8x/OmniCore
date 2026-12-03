@@ -47,6 +47,8 @@ Nothing below starts with the stack or with `cloud-sim.sh`. Pick the cloud you a
 ```
 The plain `docker compose --profile ... up -d <service>` commands in the sections below do the same without the one-at-a-time guard.
 
+**Azure Service Bus emulator** (`azure-servicebus`, official Microsoft image + SQL Edge, about 2 GB RAM): set `AZURE_SERVICEBUS_ACCEPT_EULA=Y` (you accept Microsoft's license terms) and a strong `AZURE_SERVICEBUS_SQL_PASSWORD` in `.env`, then `./scripts/emulator.sh up azure-servicebus`. AMQP is on host port **5673** (RabbitMQ owns 5672); queues and topics are defined in `azure/servicebus-config.json`, and changes need a container restart. Connection string: `Endpoint=sb://localhost:5673;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;`. Limits (one namespace, no Entra ID, 1 h TTL, data lost on restart) are listed in [Microsoft's overview](https://learn.microsoft.com/en-us/azure/service-bus-messaging/overview-emulator). Images are unpinned (`latest`) and never started here.
+
 ## AWS emulator (optional)
 `docker-compose.aws.yml` adds a local AWS API on port 4566 (S3, SQS, SNS, SES, Secrets Manager) under a compose profile, so you can practise the AWS SDK/CLI without an account:
 ```bash

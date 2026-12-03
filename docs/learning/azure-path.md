@@ -31,6 +31,44 @@ OmniCore to Azure mapping (the study spine): Docker images -> Container Registry
 
 Rules: stay inside free tiers or small budgets, always set a spending alert, delete resources after each lab, no secrets in git. Code for each proof task goes through the normal workflow ([workflow.md](../process/workflow.md)); a deployment plan or an ADR comes first.
 
+## Practice plan: emulator first, real Azure for the rest
+Principle: **do each lab on an emulator when one exists, then replay the same lab on real Azure** and write every
+difference into the [gap log](labs/README.md#gap-log-emulator-vs-real-azure). What no emulator covers is learned on a
+real account. Emulators in this repo are started on demand, one cloud at a time (`infra/docker/scripts/stack.ps1` menu or
+`emulator.sh`, see [CLOUD-SIM.md](../../infra/docker/CLOUD-SIM.md)).
+
+| AI-200 area (confirm weights on the official study guide) | Emulator can cover | Only real Azure |
+|---|---|---|
+| Containerized solutions | Docker and compose (already in OmniCore) | Container Registry, Container Apps, revisions, scaling, ingress |
+| AI solutions with data management | Cosmos DB vNext emulator (NoSQL, change feed, DiskANN vector index), Postgres + pgvector in compose | Azure OpenAI / AI Foundry (chat, embeddings), real Cosmos behaviour (RUs, indexing policies, auth) |
+| Connect to and consume Azure services | Azurite (Blob, Queue, Table), Service Bus emulator, Azure Functions Core Tools with Azurite | Event Grid, Functions hosting and triggers on Azure, App Configuration |
+| Secure, monitor, troubleshoot | OpenTelemetry to Seq/Grafana (the concept only) | Key Vault, managed identity, Entra ID, Application Insights, Azure Monitor |
+
+Lab backlog (each is one file in [labs/](labs/README.md); keep them small, 1-3 hours):
+| # | Lab | Where |
+|---|---|---|
+| 01 | Blob + SAS with Azurite via `az` CLI and the .NET SDK (avatar upload path) | emulator |
+| 02 | Service Bus emulator: queue, topic and subscription, dead-letter, retry; send an OmniCore event through it in a spike | emulator |
+| 03 | Cosmos DB vNext emulator: documents, change feed, a vector query | emulator |
+| 04 | Azure Functions Core Tools: a queue-triggered function against Azurite | emulator |
+| 05 | Replay 01 and 02 on real Azure (storage account, Service Bus); fill the gap log | real |
+| 06 | Auth image to Container Registry, run on Container Apps with ingress and scaling rules | real |
+| 07 | Key Vault + managed identity: remove connection strings and keys from config | real |
+| 08 | Entra ID sign-in for an API (app registration, roles, token validation) | real |
+| 09 | OpenTelemetry to Application Insights; build a query and an alert | real |
+| 10 | Azure OpenAI / AI Foundry: chat + embeddings, a small retrieval feature over Cosmos or Postgres (plan and ADR first) | real |
+| 11 | Bicep: deploy and destroy the whole lab environment with one command | real |
+| 12 | Break/fix drills: wrong role assignment, expired SAS, missing secret, failing revision; fix from logs only | real |
+
+Real-Azure budget (check current terms on Microsoft's pages before relying on this): a free account typically gives a
+short-lived credit (about 30 days) plus limited always-free services, and Azure for Students may give a longer credit
+without a card if your university e-mail qualifies. **Credits expire, so do labs 01-04 on emulators over the first weeks, and
+run labs 05-12 together in one concentrated window** right before exam prep. Always set a spending alert, delete resources
+after each lab, and prefer the cheapest tier.
+
+Readiness check before booking AI-200: all labs done with proof, gap log has real entries, official free practice
+assessment above 80%, and Claude's oral quiz (mentor mode) passed on each area.
+
 ## Progress
 Update on every session that touches this. Tick only after the proof task works and Claude has quizzed you.
 
@@ -41,6 +79,8 @@ Update on every session that touches this. Tick only after the proof task works 
 - [ ] Phase 4 connect services
 - [ ] Phase 5 secure and monitor
 - [ ] Phase 6 exam prep, AI-200 booked / passed
+
+Labs ([labs/](labs/README.md)): 01 [ ] 02 [ ] 03 [ ] 04 [ ] 05 [ ] 06 [ ] 07 [ ] 08 [ ] 09 [ ] 10 [ ] 11 [ ] 12 [ ]
 
 | Date | What was done | Quiz result or note | Next step |
 |---|---|---|---|
