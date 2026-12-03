@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-03: one cloud emulator at a time
+- `infra/docker/scripts/emulator.sh up azure|aws|aws-localstack|down|status`: emulators were already behind profiles; now one cloud runs on demand and starting one stops the other. CI job `infra-config` fails if any default, prod or cloud-sim render contains an emulator. Docs: infra README, CLOUD-SIM.md, `.env.example`. Script and CI step **unbuilt against a Docker daemon** (compose render and shell logic checked locally), CI awaited.
+
 ## 2026-12-02: learning path
 - [learning/azure-path.md](learning/azure-path.md): AZ-900 (learn only) then AI-200 plan tied to OmniCore proof tasks, progress log and mentor protocol; CLAUDE.md now says Claude acts as the owner's senior.
 

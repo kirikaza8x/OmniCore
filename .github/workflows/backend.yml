@@ -266,6 +266,20 @@ jobs:
           docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file "$RUNNER_TEMP/prod.env" config --quiet
           docker compose -f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.cloud-sim.yml --env-file "$RUNNER_TEMP/prod.env" config --quiet
           bash -n scripts/cloud-sim.sh
+          bash -n scripts/emulator.sh
+      - name: No cloud emulator starts unless asked for
+        shell: bash
+        working-directory: infra/docker
+        run: |
+          # default, prod and cloud-sim stacks must contain no emulator; each one only exists under its own profile
+          for files in "-f docker-compose.yml" "-f docker-compose.yml -f docker-compose.prod.yml -f docker-compose.cloud-sim.yml"; do
+            if docker compose $files --env-file "$RUNNER_TEMP/prod.env" config --services | grep -E 'emulator'; then
+              echo "an emulator is part of the default stack" >&2; exit 1
+            fi
+          done
+          for p in azure aws aws-localstack; do
+            docker compose --env-file .env.example --profile "$p" config --services | grep -q emulator || { echo "profile $p lost its emulator" >&2; exit 1; }
+          done
       - name: Pinned images exist
         shell: bash
         working-directory: infra/docker

@@ -23,10 +23,13 @@ docker compose up -d --build                                   # local developme
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build   # server
 ./scripts/cloud-sim.sh up --build                              # simulated cloud (prod + cloud-sim)
 docker compose --profile web up -d --build web                 # web client on :3000 (needs the gateway and services)
-docker compose --profile aws up -d aws-emulator                # local AWS API on :4566
-docker compose --profile azure up -d azure-emulator            # local Azure Storage API (Azurite) on :10000-10002
+./scripts/emulator.sh up azure                                 # ONE cloud emulator on demand: azure (Azurite :10000-10002) ...
+./scripts/emulator.sh up aws                                   # ... or aws (Floci :4566); starting one stops the other cloud's
+./scripts/emulator.sh down                                     # stop all emulators
 docker compose config --quiet                                  # check that everything renders
 ```
+
+**Cloud emulators are off unless you ask.** `docker compose up`, the prod override and `cloud-sim.sh` never start one (CI checks this); each lives under its own profile (`azure`, `aws`, `aws-localstack`). Do not put them in `COMPOSE_PROFILES`. Use `scripts/emulator.sh` to run one cloud at a time.
 
 ## Adding a service
 1. Copy the `user-api` block in `docker-compose.services.yml`; change build path, container name, port, database name and Redis instance name.
