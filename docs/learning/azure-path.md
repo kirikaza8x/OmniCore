@@ -19,7 +19,7 @@ No hard dates: the owner studies around university and work. Each phase ends wit
 
 | Phase | Time (rough) | Learn | Proof task (hands-on) |
 |---|---|---|---|
-| 0. Setup | 1 week | free Azure account, spending alert, Azure CLI, Microsoft Learn profile | create a resource group, set a budget alert, delete it |
+| 0. Setup | 1 week | free Azure account, spending alert, Azure CLI, Microsoft Learn profile; run the local emulator with `infra/docker/scripts/emulator.sh up azure` (Azure only, AWS stays off) | create a resource group, set a budget alert, delete it; create a blob container in Azurite with the CLI |
 | 1. AZ-900 | 3-4 weeks | Learn path "Azure Fundamentals": cloud concepts, architecture and services, management and governance | sketch OmniCore on Azure (service-by-service mapping below) in `docs/guide/` |
 | 2. Containers | 3 weeks | Container Registry, Container Apps, images, scaling | push the Auth image to ACR and run `auth-api` on Container Apps |
 | 3. Data and AI | 4 weeks | Postgres on Azure, Cosmos DB, Blob Storage, vector search, Azure OpenAI / AI Foundry basics | use Blob (Azurite locally) for avatars; a small vector-search feature with a plan and ADR |

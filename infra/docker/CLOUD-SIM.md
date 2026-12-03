@@ -37,6 +37,16 @@ Layering: `docker-compose.yml` (dev base) + `docker-compose.prod.yml` (Productio
 - No TLS, no real DNS, no autoscaling, one host. For TLS practice put Caddy or Traefik in front of the gateway (see the [roadmap backlog](../../docs/planning/roadmap.md#backlog-services-and-platform-ideas)).
 - `read_only` root filesystems are not enabled: the .NET images were not checked for write needs.
 
+## Cloud emulators (optional, one cloud at a time)
+Nothing below starts with the stack or with `cloud-sim.sh`. Pick the cloud you are learning:
+```bash
+./scripts/emulator.sh up azure    # Azurite; stops any AWS emulator
+./scripts/emulator.sh up aws      # Floci; stops Azurite (aws-localstack for LocalStack)
+./scripts/emulator.sh status
+./scripts/emulator.sh down        # stop all emulators (volumes kept)
+```
+The plain `docker compose --profile ... up -d <service>` commands in the sections below do the same without the one-at-a-time guard.
+
 ## AWS emulator (optional)
 `docker-compose.aws.yml` adds a local AWS API on port 4566 (S3, SQS, SNS, SES, Secrets Manager) under a compose profile, so you can practise the AWS SDK/CLI without an account:
 ```bash

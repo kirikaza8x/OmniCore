@@ -5,8 +5,8 @@
 #   docker-compose.services.yml   the .NET services (shared settings defined once at the top)
 #   docker-compose.gateway.yml    nginx gateway, Swagger UI
 #   docker-compose.web.yml        the Next.js web client (profile: web)
-#   docker-compose.aws.yml        optional local AWS emulator (profiles: aws, aws-localstack)
-#   docker-compose.azure.yml      optional local Azure Storage emulator, Azurite (profile: azure)
+#   docker-compose.aws.yml        optional local AWS emulator (profiles: aws, aws-localstack), off unless asked: scripts/emulator.sh
+#   docker-compose.azure.yml      optional local Azure Storage emulator, Azurite (profile: azure), off unless asked: scripts/emulator.sh
 #   docker-compose.observability.yml  Seq, Prometheus, Grafana (profile: observability, ADR 0011)
 #
 # Overrides, added with extra -f flags (see README.md):
