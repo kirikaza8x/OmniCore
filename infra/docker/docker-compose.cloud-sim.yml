@@ -105,6 +105,10 @@ services:
   # Optional Azure Storage emulator (profile azure): same treatment as the AWS emulator.
   azure-emulator:
     networks: !override [backend]
+  azure-servicebus-emulator:
+    networks: !override [backend]
+  azure-servicebus-sql:
+    networks: !override [backend]
 
   # MinIO keeps its published ports: clients download avatars straight from it (STORAGE_PUBLIC_URL), like a public
   # object-storage endpoint. It sits on both networks so the APIs reach it and the host can too.
