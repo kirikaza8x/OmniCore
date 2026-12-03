@@ -46,16 +46,17 @@ $Extras = [ordered]@{
     'observability' = @{ Label = 'Seq + Prometheus + Grafana';                  Services = @('seq', 'prometheus', 'grafana') }
     'kafka-ui'      = @{ Label = 'Kafka UI';                                    Services = @('kafka-ui') }
     'azure'         = @{ Label = 'Azure emulator (Azurite), stops AWS ones';    Services = @('azure-emulator') }
+    'azure-cosmos'  = @{ Label = 'Azure Cosmos DB emulator (vNext, NoSQL API, HTTPS)'; Services = @('azure-cosmos-emulator') }
     'azure-servicebus' = @{ Label = 'Azure Service Bus emulator (needs EULA + SQL password in .env, ~2 GB RAM)'; Services = @('azure-servicebus-emulator') }
     'aws'           = @{ Label = 'AWS emulator (Floci), stops Azure/LocalStack'; Services = @('aws-emulator') }
     'aws-localstack' = @{ Label = 'AWS emulator (LocalStack, needs LOCALSTACK_AUTH_TOKEN)'; Services = @('aws-emulator-localstack') }
 }
-$AzureSvc = @('azure-emulator', 'azure-servicebus-emulator', 'azure-servicebus-sql')
+$AzureSvc = @('azure-emulator', 'azure-cosmos-emulator', 'azure-servicebus-emulator', 'azure-servicebus-sql')
 $AwsSvc   = @('aws-emulator', 'aws-emulator-localstack')
 $Hints = @{
     gateway = 'API gateway (Swagger at /swagger)'; mailpit = 'mail inbox UI on 8025'; rabbitmq = 'management UI on 15672'
     minio = 'console on 9001'; 'kafka-ui' = 'Kafka UI'; seq = 'logs'; grafana = 'dashboards'; prometheus = 'metrics'
-    web = 'web client'; 'azure-emulator' = 'Blob 10000, Queue 10001, Table 10002'; 'azure-servicebus-emulator' = 'AMQP 5673, mgmt 5300'; 'aws-emulator' = 'AWS API'
+    web = 'web client'; 'azure-emulator' = 'Blob 10000, Queue 10001, Table 10002'; 'azure-servicebus-emulator' = 'AMQP 5673, mgmt 5300'; 'azure-cosmos-emulator' = 'HTTPS 8081, Data Explorer 1234'; 'aws-emulator' = 'AWS API'
 }
 
 # ---------------------------------------------------------------- docker I/O ---
@@ -312,8 +313,8 @@ function Show-Ports {
 function Set-CloudEmulator([string]$Which) {
     switch ($Which) {
         'none' { $all = $AzureSvc + $AwsSvc; Invoke-Compose (Get-Profiles $all) (@('rm', '-sf') + $all) }
-        { $_ -in 'azure', 'azure-servicebus', 'aws', 'aws-localstack' } { Start-Stack $Extras[$Which].Services $false }
-        default { throw "Unknown cloud '$Which'. Use azure, azure-servicebus, aws, aws-localstack or none." }
+        { $_ -in 'azure', 'azure-servicebus', 'azure-cosmos', 'aws', 'aws-localstack' } { Start-Stack $Extras[$Which].Services $false }
+        default { throw "Unknown cloud '$Which'. Use azure, azure-servicebus, azure-cosmos, aws, aws-localstack or none." }
     }
 }
 
@@ -369,7 +370,7 @@ function Start-Menu {
                 'ports'   { Show-Ports }
                 'cloud'   {
                     $c = Select-One 'Which cloud emulator?' ([ordered]@{
-                            azure = 'Azure Storage (Azurite)'; 'azure-servicebus' = 'Azure Service Bus (heavier)'; aws = 'AWS (Floci)'; 'aws-localstack' = 'AWS (LocalStack)'; none = 'Stop all emulators' })
+                            azure = 'Azure Storage (Azurite)'; 'azure-servicebus' = 'Azure Service Bus (heavier)'; 'azure-cosmos' = 'Azure Cosmos DB (vNext)'; aws = 'AWS (Floci)'; 'aws-localstack' = 'AWS (LocalStack)'; none = 'Stop all emulators' })
                     if ($c) { Set-CloudEmulator $c }
                 }
                 'wipe'    { Wipe-Stack }
