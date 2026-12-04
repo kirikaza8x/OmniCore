@@ -476,7 +476,7 @@ containers or tools you add in the lab (a lab compose file is part of the lab).
 **Exam traps:** `where` before `summarize`; time filters; table name differences between classic and workspace-based.
 
 
-## Schedule (assumes about 8-10 hours a week; shift freely)
+## Schedule (a sequence, not deadlines; study time is irregular, see HANDOFF Pacing)
 Week 1 starts Monday 2026-12-07. **Do not create the Azure account until week 10**: free-account credit is time-limited
 (about 30 days, check current terms), and everything before it runs on Microsoft Learn sandboxes, emulators and local containers.
 Vietnamese Tet is around 6 February 2027, so week 9 is a planned light week and the real-Azure sprint starts after it.

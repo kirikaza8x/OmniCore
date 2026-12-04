@@ -6,6 +6,7 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
 ## 2026-12-04: AI-200 / AZ-900 plans and handoff
+- Pacing is flexible (lessons, not hours; schedule is a sequence) and HANDOFF.md now holds a mentor assessment of the owner and a recall-check rule so lessons stick.
 - Official study guides read (AI-200 updated 2026-10-30, AZ-900 as of 2026-07-20). New: [learning/ai200-plan.md](learning/ai200-plan.md) (27 skills, hours, 14-week schedule, 15 labs), [az900-plan.md](learning/az900-plan.md), [ai200-selfcheck.md](learning/ai200-selfcheck.md), [HANDOFF.md](learning/HANDOFF.md) (pasteable progress file); `azure-path.md` is now the overview.
 - **Correction of the earlier path:** Azure OpenAI, Entra sign-in and Bicep are not in the AI-200 outline (now optional); Postgres/pgvector, Managed Redis vectors, Event Grid, App Configuration, AKS/KEDA and KQL were missing; the exam names Python. Plan files are generated from one data set, so skills, questions and tracker agree.
 

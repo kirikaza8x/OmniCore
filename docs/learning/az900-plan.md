@@ -3,7 +3,7 @@
 Goal: understand Azure fundamentals well enough to follow every AI-200 topic and talk about it in an interview. You do not
 sit the exam; if a job asks for the certificate later, the exam is short and cheap, and you will already be ready.
 Official outline: [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900) (as of 2026-07-20). Progress: [HANDOFF.md](HANDOFF.md). Questions: [ai200-selfcheck.md](ai200-selfcheck.md).
-Time: about 24 hours over three weeks (weeks 1-3 of the [schedule](ai200-plan.md#schedule-assumes-about-8-10-hours-a-week-shift-freely)).
+Time: about 24 hours over three weeks (weeks 1-3 of the [schedule](ai200-plan.md#schedule-a-sequence-not-deadlines-study-time-is-irregular-see-handoff-pacing)).
 No Azure account needed: Microsoft Learn modules have free sandboxes, and Azurite covers the storage concepts locally.
 
 ## How to study each area
