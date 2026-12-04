@@ -5,6 +5,10 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-04: AI-200 / AZ-900 plans and handoff
+- Official study guides read (AI-200 updated 2026-10-30, AZ-900 as of 2026-07-20). New: [learning/ai200-plan.md](learning/ai200-plan.md) (27 skills, hours, 14-week schedule, 15 labs), [az900-plan.md](learning/az900-plan.md), [ai200-selfcheck.md](learning/ai200-selfcheck.md), [HANDOFF.md](learning/HANDOFF.md) (pasteable progress file); `azure-path.md` is now the overview.
+- **Correction of the earlier path:** Azure OpenAI, Entra sign-in and Bicep are not in the AI-200 outline (now optional); Postgres/pgvector, Managed Redis vectors, Event Grid, App Configuration, AKS/KEDA and KQL were missing; the exam names Python. Plan files are generated from one data set, so skills, questions and tracker agree.
+
 ## 2026-12-03: Cosmos DB emulator
 - Compose profile `azure-cosmos` (Microsoft vNext image, HTTPS 8081, Data Explorer 1234, data volume), wired into `emulator.sh`, `stack.ps1`, the CI guard, `.env.example` and CLOUD-SIM.md. Tag is the documented `vnext-latest`; **never started** (no Docker daemon).
 

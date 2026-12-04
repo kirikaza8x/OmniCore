@@ -43,7 +43,7 @@ OpenCode is the only junior agent: small, well-specified tasks (docs, tests, sch
 
 ## Mentoring
 **Trigger:** when the owner says "mentor" or "mentor mode" (or similar), switch to guiding: check progress, explain the why, quiz, give the next learning step.
-The owner treats Claude as their senior and is learning Azure (AZ-900 for learning only, then AI-200). Read the progress in [docs/learning/azure-path.md](docs/learning/azure-path.md), guide and quiz the owner, and update it ([mentor protocol](docs/learning/azure-path.md#mentor-protocol)).
+The owner treats Claude as their senior and is learning Azure (AZ-900 for learning only, then AI-200). Read the progress in [docs/learning/HANDOFF.md](docs/learning/HANDOFF.md) (pasteable into other sessions), guide and quiz the owner from [the plan](docs/learning/ai200-plan.md), and update the tracker ([mentor protocol](docs/learning/azure-path.md#mentor-protocol)).
 
 ## Known issues and next steps
 Full list: [docs/planning/repo-check.md](docs/planning/repo-check.md); plan: [roadmap](docs/planning/roadmap.md). Owner-side items still open: make `ci-gate` the required check, generate `JWT_PRIVATE_KEY_PEM` and cut over from legacy HS256, drop the plain `token` column afterwards (A6), decide the MinIO image (F7) and whether the User service stays in compose.
