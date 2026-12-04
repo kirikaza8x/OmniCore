@@ -1,6 +1,6 @@
 # Labs: practice log and emulator gap log
 
-Plan and the emulator-vs-real split: [azure-path.md](../azure-path.md#practice-plan-emulator-first-real-azure-for-the-rest).
+Plan and the emulator-vs-real split: [ai200-plan.md](../ai200-plan.md#labs).
 One file per lab, `NN-short-title.md`, copied from the template below. A lab counts only when its **proof** works and
 **cleanup** is done.
 

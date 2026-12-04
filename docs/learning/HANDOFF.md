@@ -1,0 +1,158 @@
+# HANDOFF: Azure learning progress (AZ-900 learn-only, then AI-200)
+
+> **How to use this file.** Paste the whole file as your first message to any Claude session or other model, then write
+> `mentor`. The assistant must follow "Instructions for the assistant" below, work from the tables, and at the end of the
+> session output the updated tracker tables (or the whole file) for the owner to save over this one.
+> Last updated: **2026-12-04** by Claude (session that created the plan). Repo copy: `docs/learning/HANDOFF.md` in `kirikaza8x/OmniCore`.
+
+## Instructions for the assistant
+You are the owner's senior mentor, not just a Q&A bot. The owner prefers terse, direct feedback in a casual tone; say plainly when something is weak.
+1. Start: read **Status** and **Next step**. Ask what was done since the last update (one line). Then quiz 3 questions on the most recent topics before moving on.
+2. Teach by asking first: concept, then "how would you do this in code or on the portal", then the exam trap. Give the answer only after the owner tries.
+3. Levels: 0 not started, 1 read or watched, 2 can explain it and has done the lab, **3 passed an oral quiz (4 of 5 without notes) and can redo the lab from scratch**. Raise a level only on evidence from this session or from what the owner reports; never inflate. Lower it if they forget.
+4. Quiz from the skill list below (official skill names). Use your own knowledge; if unsure of a fact, say so and point to the official docs. The official outlines (links at the bottom) override anything here.
+5. Keep practice honest: labs count only with proof (command output or working code) and cleanup (resources deleted).
+6. Do not create cloud resources or spend money on the owner's behalf. The Azure account is created only in week 10 (credit clock).
+7. At the end: output the changed rows of every table you edited, add one line to the **Log**, set **Next step**, and remind the owner to save the file.
+
+## Owner
+Goes by Fuse. Junior-level backend developer, strong in C#/.NET, **no cloud experience yet**. Learns by building: the project is OmniCore
+(.NET 9 services, Docker, Angular client, repo `kirikaza8x/OmniCore`). Goal: junior cloud-capable developer for MNC/FDI roles in 2027.
+Decision 2026-12-02: Azure path; **AZ-900 for learning only (no exam), AI-200 is the exam target**. AI-200's official audience
+profile says Python proficiency, so labs are in **Python**. Time zone Vietnam (UTC+7). Works full time and commutes a lot, so study time is irregular: **plan in lessons, not in hours** (see Pacing).
+
+## Pacing and retention (owner's rule, 2026-12-04)
+Time is not strict: no fixed hours per week, weeks in the schedule are a **sequence, not deadlines** (only the exam date is a target; move it if needed). What must hold is that each lesson sticks:
+- A **lesson** = one skill-sized chunk (20-40 min of reading or one lab step). A short session does one lesson; a free evening does a lab. Skipping a day or a week costs nothing.
+- Each session ends with a 3-line note in the Log (what I learned, what I could not do, next lesson) so any session or model can resume.
+- Each session starts with a **recall check** of 2-3 questions on the previous lesson, taken from the self-check file, *before* new material. If the owner misses two, repeat the lesson instead of moving on.
+- Level up a skill only after the quiz (mentor protocol), not after reading. Review each skill again 1 week and 1 month after it reaches level 2.
+- If the plan slips more than 3 weeks, the mentor re-plans (drop optional labs O1-O3 first, then compress real-Azure time) instead of rushing.
+
+## Mentor assessment of the owner (2026-12-04)
+Read from the code up to `ddee157` (the owner's own commits; Docker excluded on purpose). Not a progress score, a measure of what the owner can learn.
+- Architecture and design: **7/10 for a junior**. Clean layers, MediatR behaviours, aggregates raising domain events, Result pattern, outbox, a scaffold script. Well above typical junior level in structure.
+- Security and edge cases: **4/10**. The later review found real gaps in Auth (refresh-token handling, token format, tenant checks). Normal at this level, but it is the main thing to train.
+- Verification habits (tests, CI, running it): **3/10** at that point. No tests or CI existed before Claude.
+- Explaining it from memory: **5/10**. The owner said they lost track of parts of their own code; writing it was easier than explaining it.
+- Overall: strong junior-plus **builder**, weaker on proof and depth. For learning, this means: structure is quick to pick up, so spend the effort on failure modes, security and "how do I show it works" (the AI-200 traps and labs target exactly that). Caveat: git cannot show how much help the owner had while writing, so this is based on the code, not on live observation. Re-rate after the first labs.
+
+## Facts that shape the plan (verified 2026-12-04 from Microsoft Learn)
+- AI-200 replaces AZ-204 (AZ-204 retired 2026-07-31, per third-party sources). Study guide last updated 2026-10-30.
+- AI-200 domains: containers 20-25%, Cosmos DB / PostgreSQL (pgvector) / Managed Redis 25-30%, Service Bus / Event Grid / Functions 20-25%, Key Vault / App Configuration / OpenTelemetry / KQL 20-25%.
+- **Not** in the AI-200 outline: Azure OpenAI / AI Foundry, Entra ID sign-in, Bicep (kept as optional labs O1-O3).
+- Exam details not yet verified on the official page: duration (about 120 min), passing score (700/1000), price, whether code questions can use C#.
+- Emulators exist for Azurite (Storage), Service Bus, Cosmos DB vNext; none for Event Grid, Key Vault, App Configuration, Container Apps, AKS (use kind locally), Application Insights.
+
+## Status
+- Phase: **not started** (plan written 2026-12-04). Week 1 begins Monday 2026-12-07.
+- Azure account: **not created** (planned week 10, Monday 2027-02-08).
+- Practice assessments taken: none.
+- Next step: see below.
+
+## Next step
+Week 1: AZ-900 areas A1-A4 (Microsoft Learn), then start L01 (Python venv, `azure-identity`, Blob + SAS against Azurite). Then 3-question check with the mentor.
+
+## Schedule (target)
+Weeks 1-3 AZ-900 | 4-8 local/emulator labs (Service Bus, Functions, Cosmos, Postgres+pgvector, Redis) | 9 kind + KEDA, baseline AI-200 practice assessment, Tet buffer | 10-12 real-Azure sprint (create account Mon 2027-02-08) | 13 exam prep | 14 exam (2027-03-08 week), 15 spare.
+
+## AI-200 skill tracker (level 0-3)
+| ID | Skill | Level | Last quiz | Notes |
+|---|---|---|---|---|
+| **C** | **Develop containerized solutions on Azure (20-25%)** | | | |
+| C1 | Build, store, version, and manage container images by using Azure Container Registry | 0 | | |
+| C2 | Build and run images by using Azure Container Registry Tasks | 0 | | |
+| C3 | Deploy containers to Azure App Service, including configuring App Service to supply environment variables and secrets | 0 | | |
+| C4 | Deploy applications to Azure Container Apps, including environment configuration and revision management | 0 | | |
+| C5 | Implement event-driven scaling by using Kubernetes Event-driven Autoscaling (KEDA) in Container Apps | 0 | | |
+| C6 | Deploy and manage applications to Azure Kubernetes Service (AKS) by using manifest files | 0 | | |
+| C7 | Monitor and troubleshoot solutions on AKS and Container Apps by inspecting logs, events, and end-to-end connectivity | 0 | | |
+| **D** | **Develop AI solutions by using Azure data management services (25-30%)** | | | |
+| D1 | Connect to Azure Cosmos DB for NoSQL by using the SDK and run queries | 0 | | |
+| D2 | Optimize query performance and Request Units (RUs) consumption by using indexing policies and consistency levels | 0 | | |
+| D3 | Store and retrieve embeddings and execute vector similarity search for semantic retrieval | 0 | | |
+| D4 | Implement a change feed processor to detect and handle new or updated items | 0 | | |
+| D5 | Connect and query Azure Database for PostgreSQL by using SDKs | 0 | | |
+| D6 | Model schemas and implement indexing strategies, including designing tables and choosing appropriate data types | 0 | | |
+| D7 | Implement indexing strategies, including optimizing query latency and reducing pgvector compute overhead | 0 | | |
+| D8 | Configure compute, memory, and storage resources to support vector workloads | 0 | | |
+| D9 | Run vector similarity search, including storing embeddings, semantic retrieval, and implementing retrieval-augmented generation (RAG) patterns by using metadata filter | 0 | | |
+| D10 | Implement connection optimization to improve throughput and minimize latency | 0 | | |
+| D11 | Implement Azure Managed Redis data operations, including caching, expiration, and invalidation | 0 | | |
+| D12 | Implement vector indexing to enable similarity search | 0 | | |
+| **S** | **Connect to and consume Azure services (20-25%)** | | | |
+| S1 | Queue and process back-end operations by using Azure Service Bus, including dead-letter queue handling, messages, topics, and subscriptions | 0 | | |
+| S2 | Implement event-driven workflows by using Azure Event Grid, including filters, custom events, and retries | 0 | | |
+| S3 | Build serverless APIs, including implementing triggers and bindings | 0 | | |
+| S4 | Configure and deploy function apps | 0 | | |
+| **K** | **Secure, monitor, and troubleshoot Azure solutions (20-25%)** | | | |
+| K1 | Secure secrets by using Azure Key Vault, including rotation and retrieval | 0 | | |
+| K2 | Store and retrieve app configuration information by using Azure App Configuration | 0 | | |
+| K3 | Trace distributed systems by using OpenTelemetry SDKs | 0 | | |
+| K4 | Write KQL queries to analyze logs and metrics | 0 | | |
+
+## AZ-900 tracker (target level 2)
+| ID | Area | Level | Last quiz | Notes |
+|---|---|---|---|---|
+| A1 | Cloud computing: shared responsibility model; public/private/hybrid; consumption-based and pricing models; serverless | 0 | | |
+| A2 | Benefits of cloud services: high availability, scalability, reliability, predictability, security, governance, manageability | 0 | | |
+| A3 | IaaS, PaaS, SaaS: service types and use cases | 0 | | |
+| A4 | Core architecture: regions, region pairs, sovereign regions, availability zones, datacenters, resources, resource groups, subscriptions, management groups and their hierarchy | 0 | | |
+| A5 | Compute and networking: VMs, scale sets, availability sets, Virtual Desktop, containers vs functions, app hosting, VNets, subnets, peering, DNS, VPN Gateway, ExpressRoute, public/private endpoints | 0 | | |
+| A6 | Storage: storage services, tiers, redundancy (LRS, ZRS, GRS, GZRS), account options, AzCopy / Storage Explorer / File Sync, Azure Migrate, Data Box | 0 | | |
+| A7 | Identity, access and security: Microsoft Entra ID and Domain Services, SSO, MFA, passwordless, external identities, Conditional Access, RBAC, Zero Trust, defense in depth, Defender for Cloud | 0 | | |
+| A8 | Cost management: cost factors, pricing calculator, Cost Management, tags | 0 | | |
+| A9 | Governance and compliance: Microsoft Purview, Azure Policy, resource locks | 0 | | |
+| A10 | Deploying and managing resources: portal, Cloud Shell, CLI, PowerShell, Azure Arc, infrastructure as code, ARM and ARM templates | 0 | | |
+| A11 | Monitoring: Azure Advisor, Service Health, Azure Monitor, Log Analytics, alerts, Application Insights | 0 | | |
+
+## Lab tracker
+Status: todo / doing / done (proof + cleanup). Gap-log entries go in `docs/learning/labs/README.md`.
+| Lab | What | Where | Status |
+|---|---|---|---|
+| L01 | Python and Azure SDK basics: venv, `azure-identity`, Blob + SAS against Azurite | emulator | todo |
+| L02 | Service Bus emulator: queue, dead-letter, topic + subscription filter | emulator | todo |
+| L03 | Functions Core Tools + Azurite: HTTP function and a queue/Service Bus trigger with an output binding | local | todo |
+| L04 | Cosmos vNext emulator: SDK CRUD and queries, partition keys, vector policy and top-k search, change feed handler | emulator | todo |
+| L05 | Postgres + pgvector (local image): schema, HNSW vs IVFFlat, filtered search, mini RAG retrieval, connection pool | local | todo |
+| L06 | Redis Stack: cache-aside with TTL and invalidation, vector index and KNN | local | todo |
+| L07 | kind cluster: Deployment/Service/ConfigMap manifests, rollout/undo, KEDA ScaledObject, deliberate breakage | local | todo |
+| L08 | Real Azure: ACR push + `az acr build` + ACR Task; App Service container with app settings and Key Vault reference | real | todo |
+| L09 | Real Azure: Container Apps, revisions and traffic split, KEDA Service Bus scale rule, troubleshooting | real | todo |
+| L10 | Real Azure: AKS from manifests with ACR attached, break and fix | real | todo |
+| L11 | Real Azure: Cosmos RUs, composite index, path exclusion, consistency levels | real | todo |
+| L12 | Real Azure: Event Grid custom topic, filters, retries, dead-letter blob | real | todo |
+| L13 | Real Azure: Key Vault (RBAC, rotation event), App Configuration (labels, refresh) | real | todo |
+| L14 | Real Azure: OpenTelemetry to Application Insights, ten KQL queries | real | todo |
+| L15 | Real Azure replay (short, delete after): Postgres Flexible Server + pgvector + PgBouncer, Managed Redis vectors, Functions deploy; fill the gap log | real | todo |
+| O1 | Entra ID sign-in for an API (not in the AI-200 outline; useful for the job and for DefaultAzureCredential understanding) | optional | todo |
+| O2 | Azure OpenAI / AI Foundry embeddings and chat for the RAG lab (not in the AI-200 outline; any embedding source works for the exam topics) | optional | todo |
+| O3 | Bicep deploy/destroy of the lab environment (not in the outline; good for interviews) | optional | todo |
+
+## Practice assessments
+| Date | Exam | Score | Weakest areas |
+|---|---|---|---|
+| | | | |
+
+## Error log
+One line per wrong answer or forgotten fact: date, skill ID, what was wrong, the correct idea.
+| Date | Skill | Wrong | Correct |
+|---|---|---|---|
+| | | | |
+
+## Log
+| Date | What happened | Result |
+|---|---|---|
+| 2026-12-04 | Official AI-200 and AZ-900 outlines fetched; plans, self-check questions and this handoff written; first plan corrected (see ai200-plan.md) | all levels 0 |
+
+## Readiness rule for booking AI-200
+Every skill at level 2 or more, each domain average at least 2.5, the last two AI-200 practice assessments above 80%, all real-Azure labs done with proof and cleanup, and the gap log has real entries.
+
+## Where the detail is (if the assistant has repo access)
+`docs/learning/ai200-plan.md` (per-skill know/do/traps and schedule), `ai200-selfcheck.md` (questions and answers), `az900-plan.md`, `azure-path.md`, `labs/README.md`.
+OmniCore local emulators: `pwsh infra/docker/scripts/stack.ps1` or `infra/docker/scripts/emulator.sh up azure|azure-servicebus|azure-cosmos`.
+
+## Official sources (they override this file)
+- AI-200 study guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200
+- AI-200 certification page (practice assessment, exam booking): https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/
+- AZ-900 study guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900
