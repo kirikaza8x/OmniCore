@@ -33,9 +33,9 @@ Time is not strict: no fixed hours per week, weeks in the schedule are a **seque
 Read from the code up to `ddee157` (the owner's own commits; Docker excluded on purpose). Not a progress score, a measure of what the owner can learn.
 - Architecture and design: **7/10 for a junior**. Clean layers, MediatR behaviours, aggregates raising domain events, Result pattern, outbox, a scaffold script. Well above typical junior level in structure.
 - Security and edge cases: **4/10**. The later review found real gaps in Auth (refresh-token handling, token format, tenant checks). Normal at this level, but it is the main thing to train.
-- Verification habits (tests, CI, running it): **3/10** at that point. No tests or CI existed before Claude.
-- Explaining it from memory: **5/10**. The owner said they lost track of parts of their own code; writing it was easier than explaining it.
-- Overall: strong junior-plus **builder**, weaker on proof and depth. For learning, this means: structure is quick to pick up, so spend the effort on failure modes, security and "how do I show it works" (the AI-200 traps and labs target exactly that). Caveat: git cannot show how much help the owner had while writing, so this is based on the code, not on live observation. Re-rate after the first labs.
+- Verification: **5/10**. Corrected by the owner: they ran and tested the code by hand before Claude. What was missing was *repeatable* proof (automated tests, CI), so the gap is test automation, not the habit of checking.
+- Explaining from memory: **not scored down**. Corrected by the owner: the codebase is big, so they keep the running flow in mind and read details only when fixing a bug. That is a sound way to work. The owner would rather improve than explain, so the mentor trains by doing (labs, quizzes on failure modes), not by asking for walkthroughs.
+- Overall: strong junior-plus **builder**, weaker on security depth and automated proof. For learning, this means: structure is quick to pick up, so spend the effort on failure modes, security and automated tests ("how do I show it works every time") (the AI-200 traps and labs target exactly that). Caveat: git cannot show how much help the owner had while writing, so this is based on the code, not on live observation. Re-rate after the first labs.
 
 ## Facts that shape the plan (verified 2026-12-04 from Microsoft Learn)
 - AI-200 replaces AZ-204 (AZ-204 retired 2026-07-31, per third-party sources). Study guide last updated 2026-10-30.
