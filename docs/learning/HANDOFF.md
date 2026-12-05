@@ -142,6 +142,7 @@ One line per wrong answer or forgotten fact: date, skill ID, what was wrong, the
 | Date | Skill | Wrong | Correct |
 |---|---|---|---|
 | 2026-12-05 | A1-A3 | Vertical = 'more quality' (backwards). Hybrid/public/private not defined. PaaS split said 'network layer'. Answers a nearby question instead of the one asked (Q1 twice) | Vertical = bigger machine (scale up), horizontal = more instances (scale out). Public = provider shared, private = one org, hybrid = both connected. PaaS: provider runs OS+runtime+engine, you own app, data, config |
+| 2026-12-05 | A1 | Retest: Postgres managed service called 'client side job / IaaS', then switched to PaaS in the same answer; did not say what the customer owns in PaaS | Managed Azure DB for PostgreSQL = PaaS: Microsoft patches OS and engine. Customer owns data, access, network rules, config, backup settings |
 | 2026-12-05 | A1 | PaaS patching: no answer. Pay-as-you-go: only 'costs more'. Serverless: no idea | PaaS: Microsoft patches OS and engine, you own data, access, config. Consumption = pay only for use, no upfront cost, but steady 24/7 load is cheaper reserved. Serverless still has servers, you just do not manage them, scales to zero, billed per execution |
 
 ## Log
