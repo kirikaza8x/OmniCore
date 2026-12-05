@@ -6,6 +6,8 @@ Official outline: [study guide](https://learn.microsoft.com/en-us/credentials/ce
 Time: about 24 hours over three weeks (weeks 1-3 of the [schedule](ai200-plan.md#schedule-a-sequence-not-deadlines-study-time-is-irregular-see-handoff-pacing)).
 No Azure account needed: Microsoft Learn modules have free sandboxes, and Azurite covers the storage concepts locally.
 
+Hands-on drills on the OmniCore stack (no Azure account needed): [labs/az900-sims.md](labs/az900-sims.md).
+
 ## How to study each area
 1. Read or watch the Microsoft Learn module for the area (search the area title with "AZ-900 Microsoft Learn").
 2. Do its sandbox exercise if there is one.
