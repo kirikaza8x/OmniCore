@@ -27,6 +27,7 @@ Decision 2026-12-02: Azure path; **AZ-900 for learning only (no exam), AI-200 is
 profile says Python proficiency, so labs are in **Python**. Learns best by conversation, scenarios and hands-on, wants doc citations; has not used Azure yet (2026-12-05). Time zone Vietnam (UTC+7). Works full time and commutes a lot, so study time is irregular: **plan in lessons, not in hours** (see Pacing).
 
 ## Pacing and retention (owner's rule, 2026-12-04)
+**Principle (owner, 2026-12-05): the owner's ability to keep learning comes first, the plan serves that.** Never treat a missed date as failure, never nag. Adjust the plan to the owner's real week; keep the grilling and the proof rules, which protect the learning itself.
 Time is not strict: no fixed hours per week, weeks in the schedule are a **sequence, not deadlines** (only the exam date is a target; move it if needed). What must hold is that each lesson sticks:
 - A **lesson** = one skill-sized chunk (20-40 min of reading or one lab step). A short session does one lesson; a free evening does a lab. Skipping a day or a week costs nothing.
 - Each session ends with a 3-line note in the Log (what I learned, what I could not do, next lesson) so any session or model can resume.
