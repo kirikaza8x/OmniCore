@@ -141,12 +141,13 @@ Status: todo / doing / done (proof + cleanup). Gap-log entries go in `docs/learn
 One line per wrong answer or forgotten fact: date, skill ID, what was wrong, the correct idea.
 | Date | Skill | Wrong | Correct |
 |---|---|---|---|
-| | | | |
+| 2026-12-05 | A1 | PaaS patching: no answer. Pay-as-you-go: only 'costs more'. Serverless: no idea | PaaS: Microsoft patches OS and engine, you own data, access, config. Consumption = pay only for use, no upfront cost, but steady 24/7 load is cheaper reserved. Serverless still has servers, you just do not manage them, scales to zero, billed per execution |
 
 ## Log
 | Date | What happened | Result |
 |---|---|---|
 | 2026-12-04 | Official AI-200 and AZ-900 outlines fetched; plans, self-check questions and this handoff written; first plan corrected (see ai200-plan.md) | all levels 0 |
+| 2026-12-05 | First mentor session (strong model): A1 diagnostic, recall 1/3, no module proof shown, exam decision pending | all levels still 0; next: read A1 modules and retest |
 
 ## Readiness rule for booking AI-200
 Every skill at level 2 or more, each domain average at least 2.5, the last two AI-200 practice assessments above 80%, all real-Azure labs done with proof and cleanup, and the gap log has real entries.
