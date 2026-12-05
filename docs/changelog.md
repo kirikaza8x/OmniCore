@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-05: Learning checklist (progress.xlsx)
+- [learning/progress.xlsx](learning/progress.xlsx): owner claims with proof next to mentor verdicts (AI-200 skills, AZ-900 areas, labs, sessions, practice scores). Claims count only after a verdict; level 3 needs a strong-model review (a weak model caps at 2); sessions with a weak model are flagged for re-grilling. [progress_dump.py](learning/progress_dump.py) prints the review queue. Unbuilt: formulas recalculated with LibreOffice (0 errors), not opened in Excel.
+
 ## 2026-12-04: AI-200 / AZ-900 plans and handoff
 - Pacing is flexible (lessons, not hours; schedule is a sequence) and HANDOFF.md now holds a mentor assessment of the owner and a recall-check rule so lessons stick.
 - Official study guides read (AI-200 updated 2026-10-30, AZ-900 as of 2026-07-20). New: [learning/ai200-plan.md](learning/ai200-plan.md) (27 skills, hours, 14-week schedule, 15 labs), [az900-plan.md](learning/az900-plan.md), [ai200-selfcheck.md](learning/ai200-selfcheck.md), [HANDOFF.md](learning/HANDOFF.md) (pasteable progress file); `azure-path.md` is now the overview.
