@@ -58,7 +58,8 @@ Read from the code up to `ddee157` (the owner's own commits; Docker excluded on 
 ## Next step
 AZ-900 first. 1) Owner writes `docs/learning/notes/az900-a1-a3.md` in own words and commits it. 2) Cold recall tomorrow (PaaS patching split, hybrid, vertical vs horizontal, plus A2 questions). 3) Drill Z1 (responsibility map). 4) Then A4-A7 modules with Z2-Z6. Open decision: AZ-900 exam (owner's Drive plan says sit it Feb 2027) or learn-only.
 
-## Schedule (target)
+## Schedule (target, estimates only)
+All dates here are estimates, not deadlines (owner, 2026-12-05: work and sudden events make daily study unreliable). The order of milestones matters, the dates do not. The mentor re-plans at the start of each month from what the Sessions sheet shows, and moves dates without comment; only the owner's hard dates (contract end, any booked exam) are fixed.
 Now to about Feb 2027: AZ-900 (3 paths, drills Z1-Z6). Spring 2027: job-relevant skills from the owner's Drive plan (SQL, Docker/CI, tests, Angular, OmniCore deployed to Azure); the AI-200 emulator labs fit here. AI-200 study starts about Jun 2027 (set the date later), exam about Sep 2027. The 14-week AI-200 schedule in ai200-plan.md counts from its start week, not from 2026-12-07. Re-read the AI-200 study guide when it starts: it may have changed.
 
 ## AI-200 skill tracker (level 0-3)
