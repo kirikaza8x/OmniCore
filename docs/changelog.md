@@ -6,6 +6,7 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
 ## 2026-12-05: Learning checklist (progress.xlsx)
+- AI-200 deferred by the owner: study about Jun 2027, exam about Sep 2027 (near contract end); AZ-900 and job-relevant skills first. HANDOFF next step and schedule updated; AZ-900 exam decision still open.
 - AZ-900 simulations Z1-Z6 on the OmniCore stack ([labs/az900-sims.md](learning/labs/az900-sims.md)), added to the Labs sheet; teaching method rule (scenarios, doc pointers, cold recall next day) in HANDOFF. Commands untested (no Docker daemon in the sandbox).
 - [learning/progress.xlsx](learning/progress.xlsx): owner claims with proof next to mentor verdicts (AI-200 skills, AZ-900 areas, labs, sessions, practice scores). Claims count only after a verdict; level 3 needs a strong-model review (a weak model caps at 2); sessions with a weak model are flagged for re-grilling. [progress_dump.py](learning/progress_dump.py) prints the review queue. Unbuilt: formulas recalculated with LibreOffice (0 errors), not opened in Excel.
 

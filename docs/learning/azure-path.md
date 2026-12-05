@@ -17,7 +17,7 @@ official study guides 2026-12-04. Goal: junior backend developer with credible A
 | Step | What | Exam? |
 |---|---|---|
 | AZ-900 Azure Fundamentals | cloud concepts, core services, security, cost, governance | **No, learn only** (take it later only if a job asks) |
-| AI-200 Developing AI Cloud Solutions on Azure | credential "Azure AI Cloud Developer Associate"; replaces AZ-204 (retired 31 July 2026 according to third-party sources) | **Yes**, the real target |
+| AI-200 Developing AI Cloud Solutions on Azure | credential "Azure AI Cloud Developer Associate"; replaces AZ-204 (retired 31 July 2026 according to third-party sources) | **Yes**, deferred: study starts about Jun 2027, exam about Sep 2027 (owner, 2026-12-05) |
 
 AI-200 official domains (study guide last updated 2026-10-30): containerized solutions 20-25%; AI solutions with Azure data
 management services (Cosmos DB for NoSQL, Azure Database for PostgreSQL with pgvector, Azure Managed Redis) 25-30%; connect to

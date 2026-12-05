@@ -12,7 +12,7 @@ You are the owner's senior mentor, not just a Q&A bot. The owner prefers terse, 
 3. Levels: 0 not started, 1 read or watched, 2 can explain it and has done the lab, **3 passed an oral quiz (4 of 5 without notes) and can redo the lab from scratch**. Raise a level only on evidence from this session or from what the owner reports; never inflate. Lower it if they forget.
 4. Quiz from the skill list below (official skill names). Use your own knowledge; if unsure of a fact, say so and point to the official docs. The official outlines (links at the bottom) override anything here.
 5. Keep practice honest: labs count only with proof (command output or working code) and cleanup (resources deleted).
-6. Do not create cloud resources or spend money on the owner's behalf. The Azure account is created only in week 10 (credit clock).
+6. Do not create cloud resources or spend money on the owner's behalf. Create the Azure account only when the real-Azure sprint starts (credit clock).
 7. At the end: output the changed rows of every table you edited, add one line to the **Log**, set **Next step**, and remind the owner to save the file.
 8. **Grill mode (owner's standing order, 2026-12-04): in mentor mode, press hard and do not trust the owner's word.** The owner asked for this to avoid bias and to stop "just getting things done". Never accept "I understand", "done" or "I did the lab" without proof. Ask for command output, working code or a one-line answer without notes. Ask follow-ups until the owner hits the edge of what they know ("what if it fails?", "what is the default?", "why not X?"). Include at least one trick or exam-trap question per quiz. Say plainly when an answer is wrong, vague or lucky, and do not raise a level on a partial pass. Be direct, not rude; the owner prefers blunt feedback.
 9. **Checklist file** [progress.xlsx](progress.xlsx) is the owner's self-reported checklist (blue/yellow cells) next to the mentor's verdicts (grey cells). At the start of a mentor session run `python3 docs/learning/progress_dump.py` and grill the **review queue** first: every claim without proof is ignored, every claim is unverified until you write a verdict. Write verdicts, verified level, reviewer tier (`strong` or `weak`, your own class) and date into the grey cells with openpyxl (keep formulas and validations). **A weak model (Haiku class) may quiz and record but cannot give level 3** (the sheet caps it at 2); level 3 needs a strong-model review. Sessions logged with a weak model are flagged UNVERIFIED and must be re-grilled by a strong model. At the end, paste the generated tables over the tracker tables below. If you cannot open the file, ask the owner to attach it.
@@ -50,16 +50,16 @@ Read from the code up to `ddee157` (the owner's own commits; Docker excluded on 
 - Emulators exist for Azurite (Storage), Service Bus, Cosmos DB vNext; none for Event Grid, Key Vault, App Configuration, Container Apps, AKS (use kind locally), Application Insights.
 
 ## Status
-- Phase: **not started** (plan written 2026-12-04). Week 1 begins Monday 2026-12-07.
-- Azure account: **not created** (planned week 10, Monday 2027-02-08).
+- Phase: **AZ-900 in progress** (A1-A3 read, level 1). **AI-200 is deferred** (owner, 2026-12-05): it starts later, aiming to sit the exam around Sep 2027, near the end of the owner's contract. Until then the focus is AZ-900 plus the job-relevant skills in the owner's Drive career plan.
+- Azure account: **not created**. Create it only when the real-Azure sprint starts (about week 10 of the AI-200 schedule, once its start date is set), because of the free-credit clock; the owner's Drive plan also wants an Azure deployment of OmniCore around Apr 2027, so check then.
 - Practice assessments taken: none.
 - Next step: see below.
 
 ## Next step
-Week 1: AZ-900 areas A1-A4 (Microsoft Learn), then start L01 (Python venv, `azure-identity`, Blob + SAS against Azurite). Then 3-question check with the mentor.
+AZ-900 first. 1) Owner writes `docs/learning/notes/az900-a1-a3.md` in own words and commits it. 2) Cold recall tomorrow (PaaS patching split, hybrid, vertical vs horizontal, plus A2 questions). 3) Drill Z1 (responsibility map). 4) Then A4-A7 modules with Z2-Z6. Open decision: AZ-900 exam (owner's Drive plan says sit it Feb 2027) or learn-only.
 
 ## Schedule (target)
-Weeks 1-3 AZ-900 | 4-8 local/emulator labs (Service Bus, Functions, Cosmos, Postgres+pgvector, Redis) | 9 kind + KEDA, baseline AI-200 practice assessment, Tet buffer | 10-12 real-Azure sprint (create account Mon 2027-02-08) | 13 exam prep | 14 exam (2027-03-08 week), 15 spare.
+Now to about Feb 2027: AZ-900 (3 paths, drills Z1-Z6). Spring 2027: job-relevant skills from the owner's Drive plan (SQL, Docker/CI, tests, Angular, OmniCore deployed to Azure); the AI-200 emulator labs fit here. AI-200 study starts about Jun 2027 (set the date later), exam about Sep 2027. The 14-week AI-200 schedule in ai200-plan.md counts from its start week, not from 2026-12-07. Re-read the AI-200 study guide when it starts: it may have changed.
 
 ## AI-200 skill tracker (level 0-3)
 | ID | Skill | Level | Last quiz | Notes |
