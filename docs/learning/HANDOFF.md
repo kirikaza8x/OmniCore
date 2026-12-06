@@ -1,4 +1,4 @@
-# HANDOFF: Azure learning progress (AZ-900 learn-only, then AI-200)
+# HANDOFF: Azure learning progress (AZ-900 exam, then AI-200 later)
 
 > **How to use this file.** Paste the whole file as your first message to any Claude session or other model, then write
 > `mentor`. The assistant must follow "Instructions for the assistant" below, work from the tables, and at the end of the

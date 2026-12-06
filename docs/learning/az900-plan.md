@@ -1,10 +1,9 @@
-# AZ-900 plan (learn only, no exam)
+# AZ-900 plan (exam target about Feb 2027)
 
-Goal: understand Azure fundamentals well enough to follow every AI-200 topic and talk about it in an interview. You do not
-sit the exam; if a job asks for the certificate later, the exam is short and cheap, and you will already be ready.
+Goal: pass the AZ-900 exam (owner's decision 2026-12-06: proof of progress for the CV), and understand Azure well enough to follow later AI-200 topics and talk about it in an interview. Booking gate: three practice assessments at 85% or more with proof. Target about Feb 2027, a flexible estimate; check price and passing score on the official page before booking.
 Official outline: [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900) (as of 2026-07-20). Progress: [HANDOFF.md](HANDOFF.md). Questions: [ai200-selfcheck.md](ai200-selfcheck.md).
-Time: about 24 hours over three weeks (weeks 1-3 of the [schedule](ai200-plan.md#schedule-a-sequence-not-deadlines-study-time-is-irregular-see-handoff-pacing)).
-No Azure account needed: Microsoft Learn modules have free sandboxes, and Azurite covers the storage concepts locally.
+Time: about 24 hours over three weeks (an estimate; the order matters, not the dates, see [HANDOFF](HANDOFF.md#pacing-and-retention-owners-rule-2026-12-04)).
+No Azure account needed: Some Microsoft Learn modules have exercise units (whether the free sandbox is still offered is not verified), and Azurite covers the storage concepts locally.
 
 Hands-on drills on the OmniCore stack (no Azure account needed): [labs/az900-sims.md](labs/az900-sims.md).
 

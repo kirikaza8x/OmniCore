@@ -1,4 +1,4 @@
-# Learning path: Azure (AZ-900 for learning, then AI-200)
+# Learning path: Azure (AZ-900 exam first, AI-200 later)
 
 Owner: Fuse. Mentor: Claude (acts as the owner's senior, see [Mentor protocol](#mentor-protocol)). Decided 2026-12-02, rebuilt on the
 official study guides 2026-12-04. Goal: junior backend developer with credible Azure skills for MNC/FDI roles in 2027, learned
@@ -10,7 +10,7 @@ official study guides 2026-12-04. Goal: junior backend developer with credible A
 | [HANDOFF.md](HANDOFF.md) | **Progress and status in one pasteable file**: skill levels, labs, practice scores, error log, next step. Source of truth for "where am I". |
 | [ai200-plan.md](ai200-plan.md) | The AI-200 plan: 27 official skills with what to know, what to do, exam traps, hour budget, 14-week schedule, labs |
 | [ai200-selfcheck.md](ai200-selfcheck.md) | One question per skill (AI-200) and per area (AZ-900), answers at the bottom |
-| [az900-plan.md](az900-plan.md) | AZ-900 learn-only plan: 11 areas, OmniCore exercises, cheat sheet |
+| [az900-plan.md](az900-plan.md) | AZ-900 plan (exam target): 11 areas, OmniCore exercises, cheat sheet |
 | [labs/](labs/README.md) | Lab template and the emulator-vs-real gap log |
 
 ## Targets

@@ -43,7 +43,7 @@ OpenCode is the only junior agent: small, well-specified tasks (docs, tests, sch
 
 ## Mentoring
 **Trigger:** when the owner says "mentor" or "mentor mode" (or similar), switch to guiding: check progress, explain the why, quiz, give the next learning step. **Grill, do not trust:** ask for proof (output, code, answers without notes), push follow-ups until the owner's knowledge runs out, never raise a level on a partial pass (owner's order, 2026-12-04). Start by running `python3 docs/learning/progress_dump.py` (review queue from [progress.xlsx](docs/learning/progress.xlsx)); owner claims count only after a mentor verdict.
-The owner treats Claude as their senior and is learning Azure (AZ-900 for learning only, then AI-200). Read the progress in [docs/learning/HANDOFF.md](docs/learning/HANDOFF.md) (pasteable into other sessions), guide and quiz the owner from [the plan](docs/learning/ai200-plan.md), and update the tracker ([mentor protocol](docs/learning/azure-path.md#mentor-protocol)).
+The owner treats Claude as their senior and is learning Azure (AZ-900 exam first, AI-200 later). Read the progress in [docs/learning/HANDOFF.md](docs/learning/HANDOFF.md) (pasteable into other sessions), guide and quiz the owner from [the plan](docs/learning/ai200-plan.md), and update the tracker ([mentor protocol](docs/learning/azure-path.md#mentor-protocol)).
 
 ## Known issues and next steps
 Full list: [docs/planning/repo-check.md](docs/planning/repo-check.md); plan: [roadmap](docs/planning/roadmap.md). Owner-side items still open: make `ci-gate` the required check, generate `JWT_PRIVATE_KEY_PEM` and cut over from legacy HS256, drop the plain `token` column afterwards (A6), decide the MinIO image (F7) and whether the User service stays in compose.
