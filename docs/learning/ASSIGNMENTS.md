@@ -17,5 +17,5 @@ Last updated: 2026-12-06. Status: open (nothing handed in yet).
 ## 3. Next reading (only after 1 and 2 are reviewed)
 Learning path 2, "Describe Azure architecture and services" (areas A4-A7). Find it on the AZ-900 course page: [AZ-900T00](https://learn.microsoft.com/en-us/training/courses/az-900t00). The module you already started (Describe Azure virtual networking) is in it. One module per session, then cold recall.
 
-## Open questions for the owner
-- AZ-900 exam or learn-only? (your Drive career sheet plans the exam for Feb 2027)
+## Decisions made
+- 2026-12-06: AZ-900 **exam**, target about Feb 2027 (flexible). Book only after three practice assessments at 85% or more, logged with proof in the Practice sheet of progress.xlsx. Check price and passing score on the official page / Pearson VUE before booking.

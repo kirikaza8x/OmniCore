@@ -23,7 +23,7 @@ You are the owner's senior mentor, not just a Q&A bot. The owner prefers terse, 
 ## Owner
 Goes by Fuse. Junior-level backend developer, strong in C#/.NET, **no cloud experience yet**. Learns by building: the project is OmniCore
 (.NET 9 services, Docker, Angular client, repo `kirikaza8x/OmniCore`). Goal: junior cloud-capable developer for MNC/FDI roles in 2027.
-Decision 2026-12-02: Azure path; **AZ-900 for learning only (no exam), AI-200 is the exam target**. AI-200's official audience
+Decision 2026-12-02: Azure path. **Updated 2026-12-06: the owner will SIT the AZ-900 exam** (proof and progress for a dev's CV; target about Feb 2027, estimate); AI-200 is deferred (study about Jun 2027, exam about Sep 2027). AI-200's official audience
 profile says Python proficiency, so labs are in **Python**. Learns best by conversation, scenarios and hands-on, wants doc citations; has not used Azure yet (2026-12-05). Time zone Vietnam (UTC+7). Works full time and commutes a lot, so study time is irregular: **plan in lessons, not in hours** (see Pacing).
 
 ## Pacing and retention (owner's rule, 2026-12-04)
@@ -58,7 +58,7 @@ Read from the code up to `ddee157` (the owner's own commits; Docker excluded on 
 
 ## Next step
 Current assignments (what to read, what to write, where): [ASSIGNMENTS.md](ASSIGNMENTS.md). Keep it updated at the end of every session.
-AZ-900 first. 1) Owner writes `docs/learning/notes/az900-a1-a3.md` in own words and commits it. 2) Cold recall tomorrow (PaaS patching split, hybrid, vertical vs horizontal, plus A2 questions). 3) Drill Z1 (responsibility map). 4) Then A4-A7 modules with Z2-Z6. Open decision: AZ-900 exam (owner's Drive plan says sit it Feb 2027) or learn-only.
+AZ-900 first. 1) Owner writes `docs/learning/notes/az900-a1-a3.md` in own words and commits it. 2) Cold recall tomorrow (PaaS patching split, hybrid, vertical vs horizontal, plus A2 questions). 3) Drill Z1 (responsibility map). 4) Then A4-A7 modules with Z2-Z6. Decided 2026-12-06: AZ-900 exam. Booking gate: three practice assessments at 85% or more, each proved in the Practice sheet, then book (price and passing score: check Pearson VUE / the study guide first). Target about Feb 2027, a flexible estimate.
 
 ## Schedule (target, estimates only)
 All dates here are estimates, not deadlines (owner, 2026-12-05: work and sudden events make daily study unreliable). The order of milestones matters, the dates do not. The mentor re-plans at the start of each month from what the Sessions sheet shows, and moves dates without comment; only the owner's hard dates (contract end, any booked exam) are fixed.
