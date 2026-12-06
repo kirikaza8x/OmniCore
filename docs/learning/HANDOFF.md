@@ -57,6 +57,7 @@ Read from the code up to `ddee157` (the owner's own commits; Docker excluded on 
 - Next step: see below.
 
 ## Next step
+Current assignments (what to read, what to write, where): [ASSIGNMENTS.md](ASSIGNMENTS.md). Keep it updated at the end of every session.
 AZ-900 first. 1) Owner writes `docs/learning/notes/az900-a1-a3.md` in own words and commits it. 2) Cold recall tomorrow (PaaS patching split, hybrid, vertical vs horizontal, plus A2 questions). 3) Drill Z1 (responsibility map). 4) Then A4-A7 modules with Z2-Z6. Open decision: AZ-900 exam (owner's Drive plan says sit it Feb 2027) or learn-only.
 
 ## Schedule (target, estimates only)
