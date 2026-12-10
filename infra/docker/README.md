@@ -11,7 +11,7 @@ Compose files for OmniCore. Settings come from `.env` (copy `.env.example`, repl
 | `docker-compose.services.yml` | `auth-api`, `user-api`. Shared settings are defined once (`x-service-env`, `x-service-base`); a service lists only its differences |
 | `docker-compose.gateway.yml` | nginx gateway (`nginx/nginx.conf`) and Swagger UI (profile `dev`/`swagger`) |
 | `docker-compose.web.yml` | the Next.js web client `web` (profile `web`; source in `frontend/web`; Angular gets its own file with plan 0009 step 5) |
-| `docker-compose.aws.yml` | optional AWS emulator (profile `aws` = Floci, `aws-localstack` = LocalStack) |
+| `docker-compose.aws.yml` | optional AWS emulator (profile `aws` = the official AWS Emulator, built locally; `aws-localstack` = LocalStack) |
 | `docker-compose.azure.yml` | optional Azure Storage emulator (profile `azure` = Azurite: Blob 10000, Queue 10001, Table 10002) |
 | `docker-compose.prod.yml` | override: Production, Swagger off, requires `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGIN`, data-store ports closed |
 | `docker-compose.cloud-sim.yml` | override: simulated cloud, see [CLOUD-SIM.md](CLOUD-SIM.md) |
@@ -26,7 +26,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build   
 ./scripts/cloud-sim.sh up --build                              # simulated cloud (prod + cloud-sim)
 docker compose --profile web up -d --build web                 # web client on :3000 (needs the gateway and services)
 ./scripts/emulator.sh up azure                                 # ONE cloud emulator on demand: azure (Azurite :10000-10002) ...
-./scripts/emulator.sh up aws                                   # ... or aws (Floci :4566); starting one stops the other cloud's
+./scripts/emulator.sh up aws                                   # ... or aws (official AWS Emulator, https :9297); starting one stops the other cloud's
 ./scripts/emulator.sh down                                     # stop all emulators
 docker compose config --quiet                                  # check that everything renders
 ```
