@@ -5,7 +5,7 @@ Official sources, checked 2026-12-04: [study guide](https://learn.microsoft.com/
 Progress lives in [HANDOFF.md](HANDOFF.md) (one file you can paste into any Claude session or other model). Questions to
 self-test: [ai200-selfcheck.md](ai200-selfcheck.md). Overview and lab log: [azure-path.md](azure-path.md), [labs/](labs/README.md).
 
-> **Deferred (owner, 2026-12-05):** AI-200 study starts later, exam about Sep 2027. Week numbers below count from the start week, not from 2026-12-07. Re-check the study guide date before starting.
+> **Deferred (owner, 2026-12-05, updated 2026-12-10):** AI-200 now comes after an AWS certification, no fixed date; the owner wants real hands-on first. Week numbers below count from the start week, not from 2026-12-07. Re-check the study guide date before starting.
 
 ## What changed versus the first plan (read this)
 The first version of the learning path was written from third-party summaries. The official guide differs:

@@ -23,7 +23,7 @@ You are the owner's senior mentor, not just a Q&A bot. The owner prefers terse, 
 ## Owner
 Goes by Fuse. Junior-level backend developer, strong in C#/.NET, **no cloud experience yet**. Learns by building: the project is OmniCore
 (.NET 9 services, Docker, Angular client, repo `kirikaza8x/OmniCore`). Goal: junior cloud-capable developer for MNC/FDI roles in 2027.
-Decision 2026-12-02: Azure path. **Updated 2026-12-06: the owner will SIT the AZ-900 exam** (proof and progress for a dev's CV; target about Feb 2027, estimate); AI-200 is deferred (study about Jun 2027, exam about Sep 2027). AI-200's official audience
+Decision 2026-12-02: Azure path. **Updated 2026-12-06: the owner will SIT the AZ-900 exam** (proof and progress for a dev's CV; target about Feb 2027, estimate); **Cert order (owner, 2026-12-10): AZ-900, then one AWS certification (not chosen yet), then AI-200**, because AI-200 needs real hands-on experience to make sense. Dates are flexible estimates; AI-200 moves later than the earlier Jun-Sep 2027 guess. AI-200's official audience
 profile says Python proficiency, so labs are in **Python**. Learns best by conversation, scenarios and hands-on, wants doc citations; has not used Azure yet (2026-12-05). Time zone Vietnam (UTC+7). Works full time and commutes a lot, so study time is irregular: **plan in lessons, not in hours** (see Pacing).
 
 ## Pacing and retention (owner's rule, 2026-12-04)
@@ -51,7 +51,7 @@ Read from the code up to `ddee157` (the owner's own commits; Docker excluded on 
 - Emulators exist for Azurite (Storage), Service Bus, Cosmos DB vNext; none for Event Grid, Key Vault, App Configuration, Container Apps, AKS (use kind locally), Application Insights.
 
 ## Status
-- Phase: **AZ-900 in progress** (A1-A3 read, level 1). **AI-200 is deferred** (owner, 2026-12-05): it starts later, aiming to sit the exam around Sep 2027, near the end of the owner's contract. Until then the focus is AZ-900 plus the job-relevant skills in the owner's Drive career plan.
+- Phase: **AZ-900 in progress** (A1-A3 read, level 1). **AI-200 is deferred** (owner, 2026-12-05) and now comes after an AWS certification (owner, 2026-12-10); no fixed date. Until then the focus is AZ-900 plus the job-relevant skills in the owner's Drive career plan.
 - Azure account: **not created**. Create it only when the real-Azure sprint starts (about week 10 of the AI-200 schedule, once its start date is set), because of the free-credit clock; the owner's Drive plan also wants an Azure deployment of OmniCore around Apr 2027, so check then.
 - Practice assessments taken: none.
 - Next step: see below.
@@ -62,7 +62,7 @@ AZ-900 first. 1) Owner writes `docs/learning/notes/az900-a1-a3.md` in own words 
 
 ## Schedule (target, estimates only)
 All dates here are estimates, not deadlines (owner, 2026-12-05: work and sudden events make daily study unreliable). The order of milestones matters, the dates do not. The mentor re-plans at the start of each month from what the Sessions sheet shows, and moves dates without comment; only the owner's hard dates (contract end, any booked exam) are fixed.
-Now to about Feb 2027: AZ-900 (3 paths, drills Z1-Z6). Spring 2027: job-relevant skills from the owner's Drive plan (SQL, Docker/CI, tests, Angular, OmniCore deployed to Azure); the AI-200 emulator labs fit here. AI-200 study starts about Jun 2027 (set the date later), exam about Sep 2027. The 14-week AI-200 schedule in ai200-plan.md counts from its start week, not from 2026-12-07. Re-read the AI-200 study guide when it starts: it may have changed.
+Now to about Feb 2027: AZ-900 (3 paths, drills Z1-Z6). Spring 2027: job-relevant skills from the owner's Drive plan (SQL, Docker/CI, tests, Angular, OmniCore deployed to Azure); the AI-200 emulator labs fit here. After AZ-900: the AWS certification (see [aws-plan.md](aws-plan.md)), then AI-200 (no fixed date; the owner wants real hands-on first). The 14-week AI-200 schedule in ai200-plan.md counts from its start week, not from 2026-12-07. Re-read the AI-200 study guide when it starts: it may have changed.
 
 ## AI-200 skill tracker (level 0-3)
 | ID | Skill | Level | Last quiz | Notes |

@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-10: cert order AZ-900, AWS cert, then AI-200
+- Owner's decision: AI-200 needs real hands-on, so it moves after an AWS certification (not chosen yet). [aws-plan.md](learning/aws-plan.md) is a stub with verified exam facts and options; HANDOFF, overview and AI-200 plan updated.
+
 ## 2026-12-05: Learning checklist (progress.xlsx)
 - 2026-12-06: owner decided to sit the AZ-900 exam (target about Feb 2027, gate: three practice assessments at 85%+). Handoff, assignments and overview updated.
 - AI-200 deferred by the owner: study about Jun 2027, exam about Sep 2027 (near contract end); AZ-900 and job-relevant skills first. HANDOFF next step and schedule updated; AZ-900 exam decision still open.
