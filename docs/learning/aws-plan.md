@@ -8,12 +8,15 @@ then the mentor writes the full plan (skills, drills, self-check) the way [ai200
 - DVA-C03 replaced DVA-C02 on 2026-12-01 ([AWS Builder post](https://builder.aws.com/content/3LPYDxyYPTruvbLtV0ddsbeGZfk/dva-c02-vs-dva-c03-what-changes-in-aws-certified-developer-associate)); it adds AI-security and container topics (ECR, ECS, EKS, Fargate). A brand-new exam has little third-party practice material for the first months.
 - Evidence from the owner's target companies (detailed career sheet, thin data): Azure is named in the sources of 11 of 18 rows, AWS in 4, always next to Azure. Azure depth matches the sheet better; an AWS cert is a valid second-cloud signal.
 
+## Level (owner clarified 2026-12-10: the goal is a JUNIOR role, so a junior-level cert is enough)
+Mentor view: for junior roles the entry-level cert is the fit. AWS counterpart of AZ-900 is **Cloud Practitioner CLF-C02**; an Associate exam is mid-level, an optional extra after landing a role. This revises the earlier lean towards SAA-C03. Not verified: what each target company actually asks for in junior postings.
+
 ## Options (mentor view, to be confirmed by the owner)
 | Exam | Fit | Catch |
 |---|---|---|
 | SAA-C03 Solutions Architect Associate | broad, mature study material, widely recognised (not verified for Vietnam) | architecture-heavy: IAM, VPC and multi-AZ cannot be practised on an emulator |
 | DVA-C03 Developer Associate | closest to the owner's developer work (SDK, Lambda, DynamoDB, deployment) | new since 2026-12-01, thin practice material for now |
-| CLF-C02 Cloud Practitioner | cheap AWS equivalent of AZ-900 | a second fundamentals exam adds little after AZ-900 |
+| CLF-C02 Cloud Practitioner | **recommended for a junior goal**: cheap AWS equivalent of AZ-900 | a second fundamentals exam teaches less after AZ-900, so mostly a badge |
 
 ## Hands-on
 - Local: the official AWS Emulator (profile `aws`, see [CLOUD-SIM.md](../../infra/docker/CLOUD-SIM.md#aws-emulator-optional)) covers API-level practice (S3, SQS, DynamoDB, Lambda were reported working; check AWS's fidelity report). It does not evaluate IAM or resource policies and keeps state in memory.
