@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-11: practical experience before SAA and AI-200
+- Owner asked around: junior roles rarely go deep on SAA or AI certs; hands-on experience counts more. AZ-900 stays; SAA-C03 and AI-200 become optional and later. HANDOFF, overview, AWS and AI-200 plans updated.
+
 ## 2026-12-10: cert order AZ-900, AWS cert, then AI-200
 - Later the same day: owner chose SAA-C03 as the AWS exam; pork-shop website idea and a draft plan noted (not started) in [planning/ideas.md](planning/ideas.md).
 - Owner's decision: AI-200 needs real hands-on, so it moves after an AWS certification (not chosen yet). [aws-plan.md](learning/aws-plan.md) is a stub with verified exam facts and options; HANDOFF, overview and AI-200 plan updated.
