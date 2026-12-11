@@ -37,6 +37,7 @@ The solution (`OmniCore.slnx`) lists 30 projects, including unit and integration
 client -> nginx gateway (`infra/docker/nginx/nginx.conf`, prefix routing, one block per service) -> service `.Api`
 (Carter endpoints) -> MediatR command/query (pipeline behaviours) -> domain -> EF Core. Auth issues RS256 JWTs with a
 JWKS endpoint; HS256 with `Jwt__Secret` stays as a legacy mode until cut-over ([ADR 0003](../decisions/0003-auth-token-hardening.md)).
+The gateway also serves the web client at `/` when it runs (`web:3000`, plan [0010](../plans/0010-gateway-serves-web.md)); `/swagger/` is the API docs.
 Each service validates tokens. The gateway routes `/api/v1/auth/`, `/api/v1/users/` and `/api/v1/notifications/` with
 their specs, and applies per-IP rate limits ([ADR 0002](../decisions/0002-gateway-auth-and-rate-limits.md)).
 

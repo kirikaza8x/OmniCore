@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-11: gateway serves the web client at /
+- nginx proxies `/` to the `web` container (lazy DNS, falls back to Swagger when `web` is not running) and returns a JSON 404 for unknown `/api/v1/` paths; plan [0010](plans/0010-gateway-serves-web.md). Unbuilt: config not run here, CI decides.
+
 ## 2026-12-10: cert order AZ-900, AWS cert, then AI-200
 - Later the same day: owner chose SAA-C03 as the AWS exam; pork-shop website idea and a draft plan noted (not started) in [planning/ideas.md](planning/ideas.md).
 - Owner's decision: AI-200 needs real hands-on, so it moves after an AWS certification (not chosen yet). [aws-plan.md](learning/aws-plan.md) is a stub with verified exam facts and options; HANDOFF, overview and AI-200 plan updated.
