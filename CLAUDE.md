@@ -35,7 +35,7 @@ The sandbox has no NuGet access (403 for nuget.org; do not route around it), so 
 - No secrets in git; fake values only (`CHANGE_ME`).
 - Commits are small: `docs:`, `feat(auth):`, `fix(auth):`, `refactor(shared):`, `ci:`, `test:`. Work on `develop`; `main` is updated only when the owner asks.
 - ADR 0001 (multi-tenancy) and ADR 0003 (token format, [reference](docs/reference/auth-tokens.md)) are accepted: follow them.
-- Do not start a fourth service (Notes is on the owner's wait list since 2026-11-25) unasked.
+- Do not start a fourth service (Notes is on the owner's wait list since 2026-11-25; the pork-shop site is an idea in [docs/planning/ideas.md](docs/planning/ideas.md)) unasked.
 - Do not re-enable `Provider=Both` for the broker; do not register `CachingBehavior` without reviewing cache invalidation (S6).
 
 ## Junior agent

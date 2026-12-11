@@ -17,7 +17,7 @@ official study guides 2026-12-04. Goal: junior backend developer with credible A
 | Step | What | Exam? |
 |---|---|---|
 | AZ-900 Azure Fundamentals | cloud concepts, core services, security, cost, governance | **Yes** (owner, 2026-12-06): sit it about Feb 2027 after three practice assessments at 85%+ |
-| AWS certification (not chosen yet, see [aws-plan.md](aws-plan.md)) | second cloud; hands-on on the AWS emulator and a real account | **Yes**, between AZ-900 and AI-200 (owner, 2026-12-10) |
+| AWS Solutions Architect Associate SAA-C03 (see [aws-plan.md](aws-plan.md)) | second cloud; hands-on on the AWS emulator and a real account | **Yes**, between AZ-900 and AI-200 (owner, 2026-12-10) |
 | AI-200 Developing AI Cloud Solutions on Azure | credential "Azure AI Cloud Developer Associate"; replaces AZ-204 (retired 31 July 2026 according to third-party sources) | **Yes**, deferred: after the AWS certification, no fixed date (owner, 2026-12-10) |
 
 AI-200 official domains (study guide last updated 2026-10-30): containerized solutions 20-25%; AI solutions with Azure data

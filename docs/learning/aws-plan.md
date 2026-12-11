@@ -1,7 +1,7 @@
-# AWS certification plan (stub: certification not chosen yet)
+# AWS certification plan (SAA-C03 chosen; full plan not written yet)
 
-Owner's order (2026-12-10): AZ-900 first, then one AWS certification, then AI-200. This file is a stub until the owner picks the exam;
-then the mentor writes the full plan (skills, drills, self-check) the way [ai200-plan.md](ai200-plan.md) is built, from the official exam guide.
+Owner's order (2026-12-10): AZ-900 first, then one AWS certification, then AI-200. **Owner's choice (2026-12-10): SAA-C03 (Solutions Architect Associate) first**, replacing the mentor's earlier CLF-C02 lean for a junior goal. Honest note: it is a mid-level exam, so it is heavier than a fundamentals exam; dates stay flexible. The full plan
+still has to be written by the mentor (skills, drills, self-check) the way [ai200-plan.md](ai200-plan.md) is built, from the official exam guide.
 
 ## Verified facts (2026-12-10)
 - Current AWS exam guides ([exam guides page](https://docs.aws.amazon.com/aws-certification/latest/examguides/aws-certification-exam-guides.html)): Cloud Practitioner CLF-C02 (foundational), Developer Associate **DVA-C03**, Solutions Architect Associate SAA-C03, CloudOps Engineer Associate SOA-C03, AI Practitioner AIF-C01 (foundational). Price, duration and passing score: not verified; check the official pages.
@@ -16,7 +16,7 @@ Mentor view: for junior roles the entry-level cert is the fit. AWS counterpart o
 |---|---|---|
 | SAA-C03 Solutions Architect Associate | broad, mature study material, widely recognised (not verified for Vietnam) | architecture-heavy: IAM, VPC and multi-AZ cannot be practised on an emulator |
 | DVA-C03 Developer Associate | closest to the owner's developer work (SDK, Lambda, DynamoDB, deployment) | new since 2026-12-01, thin practice material for now |
-| CLF-C02 Cloud Practitioner | **recommended for a junior goal**: cheap AWS equivalent of AZ-900 | a second fundamentals exam teaches less after AZ-900, so mostly a badge |
+| CLF-C02 Cloud Practitioner | mentor's lean for a junior goal, not chosen: cheap AWS equivalent of AZ-900 | a second fundamentals exam teaches less after AZ-900, so mostly a badge |
 
 ## Hands-on
 - Local: the official AWS Emulator (profile `aws`, see [CLOUD-SIM.md](../../infra/docker/CLOUD-SIM.md#aws-emulator-optional)) covers API-level practice (S3, SQS, DynamoDB, Lambda were reported working; check AWS's fidelity report). It does not evaluate IAM or resource policies and keeps state in memory.

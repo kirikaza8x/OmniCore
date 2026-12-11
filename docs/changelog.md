@@ -6,6 +6,7 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
 ## 2026-12-10: cert order AZ-900, AWS cert, then AI-200
+- Later the same day: owner chose SAA-C03 as the AWS exam; pork-shop website idea and a draft plan noted (not started) in [planning/ideas.md](planning/ideas.md).
 - Owner's decision: AI-200 needs real hands-on, so it moves after an AWS certification (not chosen yet). [aws-plan.md](learning/aws-plan.md) is a stub with verified exam facts and options; HANDOFF, overview and AI-200 plan updated.
 
 ## 2026-12-10: official AWS Emulator replaces Floci as profile `aws`
