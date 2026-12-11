@@ -41,7 +41,7 @@ Layering: `docker-compose.yml` (dev base) + `docker-compose.prod.yml` (Productio
 Nothing below starts with the stack or with `cloud-sim.sh`. Pick the cloud you are learning:
 ```bash
 ./scripts/emulator.sh up azure    # Azurite; stops any AWS emulator
-./scripts/emulator.sh up aws      # Floci; stops Azurite (aws-localstack for LocalStack)
+./scripts/emulator.sh up aws      # official AWS Emulator; stops Azurite (aws-localstack for LocalStack)
 ./scripts/emulator.sh status
 ./scripts/emulator.sh down        # stop all emulators (volumes kept)
 ```
@@ -52,13 +52,21 @@ The plain `docker compose --profile ... up -d <service>` commands in the section
 **Azure Cosmos DB emulator** (`azure-cosmos`, Microsoft's Linux vNext image, tag `vnext-latest`): `./scripts/emulator.sh up azure-cosmos`; gateway `https://localhost:8081` (HTTPS because the .NET and Java SDKs need it; trust the self-signed certificate), Data Explorer `http://localhost:1234`, health `http://localhost:8080/ready`. NoSQL API only; auth is not enforced and request units are not implemented ([Microsoft's limits](https://learn.microsoft.com/en-us/azure/cosmos-db/emulator-linux)). Data persists in a volume. Never started here.
 
 ## AWS emulator (optional)
-`docker-compose.aws.yml` adds a local AWS API on port 4566 (S3, SQS, SNS, SES, Secrets Manager) under a compose profile, so you can practise the AWS SDK/CLI without an account:
+`docker-compose.aws.yml` has two AWS emulators under compose profiles; one at a time:
+
+- **`aws` = the official AWS Emulator**, released by AWS on 2026-11-11 ([announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-emulator-now-available/)). Source under CC0, no account, no service fee. AWS publishes **no prebuilt image**, so `aws/Dockerfile` builds it from the AWS RPM (needs internet at build time; image about 1.6 GB, 2 GB RAM cap; the LTS `latest` channel, so the version is not pinned). It serves **HTTPS on port 9297** (`AWS_EMULATOR_PORT`, bound to 127.0.0.1) with its own CA and credentials, written to `infra/docker/aws/share/` (git-ignored). State is in memory only; operations it does not support return 501; IAM and resource-based policies are not evaluated; it is validated against us-west-2 / us-east-1 behaviour. Which services and operations work is in AWS's [fidelity report](https://docs.aws.amazon.com/emulator/latest/userguide/fidelity.html), not here.
+- **`aws-localstack` = LocalStack 4.12**, plain HTTP on 4566, needs `LOCALSTACK_AUTH_TOKEN` (the last tag that does not require an account).
+
 ```bash
-docker compose --profile aws up -d aws-emulator          # Floci: MIT, no account or token
-docker compose --profile aws-localstack up -d aws-emulator-localstack   # LocalStack: needs LOCALSTACK_AUTH_TOKEN (free hobby plan)
-AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test aws s3 mb s3://demo
+./scripts/emulator.sh up aws           # builds on the first run, then starts on https://127.0.0.1:9297
+# point the CLI/SDK at it and trust its CA (file name under aws/share: see the user guide, "To point your SDK at a local emulator")
+export AWS_ENDPOINT_URL=https://127.0.0.1:9297 AWS_CA_BUNDLE=<path to the emulator CA under aws/share>
+aws s3 mb s3://demo                     # credentials: the ones the emulator wrote under aws/share
+./scripts/emulator.sh up aws-localstack # alternative, http://localhost:4566, AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test
 ```
-Ideas that use it: point `Storage__Endpoint` at it instead of MinIO (same S3 API); switch MassTransit to the Amazon SQS/SNS transport as an experiment (not built); keep the JWT private key in Secrets Manager instead of an env var. Nothing in the code depends on it. In the cloud simulation the emulator sits on the private network only. Why Floci first: LocalStack's current image requires an account since 2026-03-23 ([LocalStack announcement](https://blog.localstack.cloud/localstack-single-image-next-steps/)); `localstack/localstack:4.12` is the last tag without it and is the fallback profile. Both image tags were chosen from documentation and are checked for existence by CI.
+Written from AWS's documentation and one independent write-up (which reported S3, SQS, DynamoDB and Lambda working); **never built or started here** (no Docker daemon), so expect a first-run fix. Floci (the previous `aws` profile, MIT, about 367 MB) was dropped in favour of the official emulator; it is in git history if a lighter one is needed.
+
+Ideas that use it: point `Storage__Endpoint` at LocalStack instead of MinIO (same S3 API; the official emulator is HTTPS with its own CA, so the services would have to trust it); switch MassTransit to the Amazon SQS/SNS transport as an experiment (not built); keep the JWT private key in Secrets Manager instead of an env var. Nothing in the code depends on it. In the cloud simulation the emulator sits on the private network only. Why Floci first: LocalStack's current image requires an account since 2026-03-23 ([LocalStack announcement](https://blog.localstack.cloud/localstack-single-image-next-steps/)); `localstack/localstack:4.12` is the last tag without it and is the fallback profile. Both image tags were chosen from documentation and are checked for existence by CI.
 
 ## Azure emulator (optional)
 `docker-compose.azure.yml` adds Azurite, the Azure Storage emulator (Blob :10000, Queue :10001, Table :10002), under the `azure` profile, so you can practise the Azure CLI/SDK without an account:

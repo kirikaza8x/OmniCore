@@ -1,27 +1,42 @@
-# Local AWS emulator (S3, SQS, SNS, SES, Secrets Manager, ...) on port 4566, for practising against the AWS APIs
-# without an account. Not started by default: enable the profile.
+# Local AWS emulators for practising against the AWS APIs without an account. Not started by default: enable a profile,
+# one at a time (they replace each other, and starting one stops the Azure emulators; see scripts/emulator.sh).
 #
-#   docker compose --profile aws up -d aws-emulator                      # Floci (MIT, no account, no token)
-#   docker compose --profile aws-localstack up -d aws-emulator-localstack  # LocalStack (needs LOCALSTACK_AUTH_TOKEN)
+#   docker compose --profile aws up -d --build aws-emulator              # official AWS Emulator (CC0, no account, built locally)
+#   docker compose --profile aws-localstack up -d aws-emulator-localstack  # LocalStack 4.12 (needs LOCALSTACK_AUTH_TOKEN)
 #
-# Point an AWS SDK or the CLI at http://localhost:4566 with region us-east-1 and any non-empty key/secret, e.g.
-#   AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test aws s3 mb s3://demo
-# The services' `Storage__*` settings speak the S3 API, so `Storage__Endpoint=http://aws-emulator:4566` swaps MinIO for it.
+# AWS Emulator (released by AWS on 2026-11-11, https://aws.amazon.com/about-aws/whats-new/2026/11/aws-emulator-now-available/):
+# - No prebuilt image: ./aws/Dockerfile builds it from the AWS RPM (needs internet at build time, image about 1.6 GB, about 2 GB RAM cap).
+# - HTTPS on a port you choose (default 9297, bound to 127.0.0.1). It creates its own CA and credentials under ./aws/share (git-ignored);
+#   point the CLI/SDK at https://127.0.0.1:9297 and trust that CA (AWS_CA_BUNDLE). See the user guide, "To point your SDK at a local emulator".
+# - State lives in memory and is lost on stop. Unsupported operations return 501. IAM/resource policies are not evaluated.
+# - Not a MinIO replacement for the services: they speak plain HTTP S3 and would need the CA trusted. Use LocalStack for that experiment.
+# - Telemetry is switched off here with EMULATOR_TELEMETRY=off (name taken from a third-party article, unverified; see the user guide).
+# Written without a Docker daemon: validated as YAML and by CI `docker compose config` only, never built or started.
 #
 # LocalStack: since 2026-03-23 the current image needs a LocalStack account and auth token (free plan for hobby use);
-# 4.12 is the last tag without it, kept here as the fallback. Floci is the default because it needs neither.
-# Written without a Docker daemon: validated with `docker compose config` and the CI tag check only, never started.
+# 4.12 is the last tag without it, kept as the fallback. Plain HTTP on http://localhost:4566, any non-empty key/secret, e.g.
+#   AWS_ENDPOINT_URL=http://localhost:4566 AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test aws s3 mb s3://demo
 
 services:
   aws-emulator:
-    image: floci/floci:1.5.12
+    # No `image:` on purpose: it is built here, and CI checks every `image:` tag exists in a registry.
+    build:
+      context: ./aws
+      args:
+        EMULATOR_ARCH: ${AWS_EMULATOR_ARCH:-x86_64}
     container_name: omnicore-aws-emulator
     restart: unless-stopped
     profiles: [aws]
+    command: ["-p", "${AWS_EMULATOR_PORT:-9297}"]
     ports:
-      - "${AWS_EMULATOR_PORT:-4566}:4566"
+      - "127.0.0.1:${AWS_EMULATOR_PORT:-9297}:${AWS_EMULATOR_PORT:-9297}"
     environment:
-      AWS_DEFAULT_REGION: ${STORAGE_REGION:-us-east-1}
+      EMULATOR_BIND_ADDRESS: 0.0.0.0
+      EMULATOR_TELEMETRY: "off"
+    volumes:
+      - ./aws/share:/home/emulator/.aws/emulator
+    mem_limit: 2g
+    memswap_limit: 2g
     networks:
       - omnicore-network
 
@@ -31,7 +46,7 @@ services:
     restart: unless-stopped
     profiles: [aws-localstack]
     ports:
-      - "${AWS_EMULATOR_PORT:-4566}:4566"
+      - "${LOCALSTACK_PORT:-4566}:4566"
     environment:
       SERVICES: ${LOCALSTACK_SERVICES:-s3,sqs,sns,ses,secretsmanager}
       LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:-}

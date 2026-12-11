@@ -8,6 +8,9 @@ completed successful run was seen or reported; "unbuilt" means no build had run.
 ## 2026-12-10: cert order AZ-900, AWS cert, then AI-200
 - Owner's decision: AI-200 needs real hands-on, so it moves after an AWS certification (not chosen yet). [aws-plan.md](learning/aws-plan.md) is a stub with verified exam facts and options; HANDOFF, overview and AI-200 plan updated.
 
+## 2026-12-10: official AWS Emulator replaces Floci as profile `aws`
+- AWS released its own emulator on 2026-11-11 (CC0, no account, no prebuilt image). `infra/docker/aws/Dockerfile` builds it from the AWS RPM; profile `aws` now uses it (HTTPS :9297, own CA under `aws/share`, in-memory, 2 GB cap); LocalStack 4.12 stays as `aws-localstack`; Floci dropped. Scripts, menu labels, README, CLOUD-SIM and `.env.example` updated. Unbuilt: compose renders locally (`docker compose config`) and the stack-menu dry run prints the right commands, but the image was never built or started (no Docker daemon). Which services work is in AWS's fidelity report, not verified here.
+
 ## 2026-12-05: Learning checklist (progress.xlsx)
 - 2026-12-06: owner decided to sit the AZ-900 exam (target about Feb 2027, gate: three practice assessments at 85%+). Handoff, assignments and overview updated.
 - AI-200 deferred by the owner: study about Jun 2027, exam about Sep 2027 (near contract end); AZ-900 and job-relevant skills first. HANDOFF next step and schedule updated; AZ-900 exam decision still open.

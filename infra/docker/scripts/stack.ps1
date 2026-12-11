@@ -48,7 +48,7 @@ $Extras = [ordered]@{
     'azure'         = @{ Label = 'Azure emulator (Azurite), stops AWS ones';    Services = @('azure-emulator') }
     'azure-cosmos'  = @{ Label = 'Azure Cosmos DB emulator (vNext, NoSQL API, HTTPS)'; Services = @('azure-cosmos-emulator') }
     'azure-servicebus' = @{ Label = 'Azure Service Bus emulator (needs EULA + SQL password in .env, ~2 GB RAM)'; Services = @('azure-servicebus-emulator') }
-    'aws'           = @{ Label = 'AWS emulator (Floci), stops Azure/LocalStack'; Services = @('aws-emulator') }
+    'aws'           = @{ Label = 'AWS emulator (official, built locally), stops Azure/LocalStack'; Services = @('aws-emulator') }
     'aws-localstack' = @{ Label = 'AWS emulator (LocalStack, needs LOCALSTACK_AUTH_TOKEN)'; Services = @('aws-emulator-localstack') }
 }
 $AzureSvc = @('azure-emulator', 'azure-cosmos-emulator', 'azure-servicebus-emulator', 'azure-servicebus-sql')
@@ -56,7 +56,7 @@ $AwsSvc   = @('aws-emulator', 'aws-emulator-localstack')
 $Hints = @{
     gateway = 'API gateway (Swagger at /swagger)'; mailpit = 'mail inbox UI on 8025'; rabbitmq = 'management UI on 15672'
     minio = 'console on 9001'; 'kafka-ui' = 'Kafka UI'; seq = 'logs'; grafana = 'dashboards'; prometheus = 'metrics'
-    web = 'web client'; 'azure-emulator' = 'Blob 10000, Queue 10001, Table 10002'; 'azure-servicebus-emulator' = 'AMQP 5673, mgmt 5300'; 'azure-cosmos-emulator' = 'HTTPS 8081, Data Explorer 1234'; 'aws-emulator' = 'AWS API'
+    web = 'web client'; 'azure-emulator' = 'Blob 10000, Queue 10001, Table 10002'; 'azure-servicebus-emulator' = 'AMQP 5673, mgmt 5300'; 'azure-cosmos-emulator' = 'HTTPS 8081, Data Explorer 1234'; 'aws-emulator' = 'HTTPS 9297 (own CA, see aws/share)'
 }
 
 # ---------------------------------------------------------------- docker I/O ---
@@ -222,12 +222,12 @@ function Resolve-Selection([string]$PresetName, [string[]]$Extra, [string[]]$Exp
     return $names
 }
 
-# One cloud at a time (Azure or AWS); the two AWS flavours share port 4566.
+# One cloud at a time (Azure or AWS); the two AWS flavours replace each other.
 function Assert-OneCloud([string[]]$Names) {
     $az = @($Names | Where-Object { $_ -in $AzureSvc }).Count
     $aw = @($Names | Where-Object { $_ -in $AwsSvc }).Count
     if ($az -gt 0 -and $aw -gt 0) { throw 'Azure and AWS emulators in one run: pick one cloud (the point is not to run what you do not use).' }
-    if ($aw -gt 1) { throw 'aws and aws-localstack both use port 4566: pick one.' }
+    if ($aw -gt 1) { throw 'aws and aws-localstack are two AWS emulators: pick one.' }
 }
 
 # Stops emulators of the other cloud before starting one.
@@ -370,7 +370,7 @@ function Start-Menu {
                 'ports'   { Show-Ports }
                 'cloud'   {
                     $c = Select-One 'Which cloud emulator?' ([ordered]@{
-                            azure = 'Azure Storage (Azurite)'; 'azure-servicebus' = 'Azure Service Bus (heavier)'; 'azure-cosmos' = 'Azure Cosmos DB (vNext)'; aws = 'AWS (Floci)'; 'aws-localstack' = 'AWS (LocalStack)'; none = 'Stop all emulators' })
+                            azure = 'Azure Storage (Azurite)'; 'azure-servicebus' = 'Azure Service Bus (heavier)'; 'azure-cosmos' = 'Azure Cosmos DB (vNext)'; aws = 'AWS (official AWS Emulator, built locally)'; 'aws-localstack' = 'AWS (LocalStack)'; none = 'Stop all emulators' })
                     if ($c) { Set-CloudEmulator $c }
                 }
                 'wipe'    { Wipe-Stack }

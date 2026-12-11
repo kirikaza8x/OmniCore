@@ -15,7 +15,7 @@ svc_of() {
     azure)          echo azure-emulator ;;
     azure-cosmos)   echo azure-cosmos-emulator ;;       # Cosmos DB vNext emulator, HTTPS on :8081
     azure-servicebus) echo azure-servicebus-emulator ;;  # needs AZURE_SERVICEBUS_ACCEPT_EULA=Y and a SQL password in .env
-    aws)            echo aws-emulator ;;             # Floci, no account needed
+    aws)            echo aws-emulator ;;             # official AWS Emulator (built locally, no account)
     aws-localstack) echo aws-emulator-localstack ;;  # needs LOCALSTACK_AUTH_TOKEN
     *) return 1 ;;
   esac
@@ -28,7 +28,7 @@ Usage: $0 <command>
   up <azure|azure-servicebus|azure-cosmos|aws|aws-localstack>  start that emulator and stop the other cloud's emulators (one cloud at a time)
   down                           stop and remove all emulator containers (data volumes are kept)
   status                         which emulators are running
-Azure = Azurite (Blob :10000, Queue :10001, Table :10002); azure-servicebus = Service Bus emulator (AMQP :5673, needs EULA + SQL password in .env, ~2 GB RAM); azure-cosmos = Cosmos DB vNext (HTTPS :8081, Data Explorer :1234). AWS = Floci on :4566 (aws-localstack needs LOCALSTACK_AUTH_TOKEN).
+Azure = Azurite (Blob :10000, Queue :10001, Table :10002); azure-servicebus = Service Bus emulator (AMQP :5673, needs EULA + SQL password in .env, ~2 GB RAM); azure-cosmos = Cosmos DB vNext (HTTPS :8081, Data Explorer :1234). AWS = official AWS Emulator (HTTPS :9297, built locally from the AWS RPM, in-memory); aws-localstack = LocalStack on :4566 (needs LOCALSTACK_AUTH_TOKEN).
 Without a command nothing is started.
 USAGE
 }
@@ -39,7 +39,7 @@ case "$cmd" in
     [[ $# -eq 1 ]] || { usage; exit 1; }
     want=$(svc_of "$1") || { echo "unknown emulator '$1'" >&2; usage; exit 1; }
     # a cloud has families: azure* and aws*. Starting one stops every emulator of the OTHER cloud; the two Azure
-    # emulators can run together; the two AWS flavours share port 4566, so they replace each other.
+    # emulators can run together; the two AWS flavours replace each other (one AWS emulator at a time).
     fam() { case "$1" in azure*) echo azure ;; aws*) echo aws ;; esac; }
     others=(); for s in "${ALL[@]}"; do
       [[ "$s" == "$want" || "$s" == "azure-servicebus-sql" && "$want" == "azure-servicebus-emulator" ]] && continue
