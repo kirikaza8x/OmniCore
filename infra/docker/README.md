@@ -24,7 +24,7 @@ cp .env.example .env
 docker compose up -d --build                                   # local development: starts EVERY default service (incl. kafka, kafka-ui); stack.ps1 lets you choose
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build   # server
 ./scripts/cloud-sim.sh up --build                              # simulated cloud (prod + cloud-sim)
-docker compose --profile web up -d --build web                 # web client on :3000 (needs the gateway and services)
+docker compose --profile web up -d --build web                 # web client on :3000 and, through the gateway, at http://localhost:8080/ (without it `/` redirects to Swagger)
 ./scripts/emulator.sh up azure                                 # ONE cloud emulator on demand: azure (Azurite :10000-10002) ...
 ./scripts/emulator.sh up aws                                   # ... or aws (official AWS Emulator, https :9297); starting one stops the other cloud's
 ./scripts/emulator.sh down                                     # stop all emulators
