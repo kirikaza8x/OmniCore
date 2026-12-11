@@ -50,6 +50,9 @@ Read from the code up to `ddee157` (the owner's own commits; Docker excluded on 
 - Exam details not yet verified on the official page: duration (about 120 min), passing score (700/1000), price, whether code questions can use C#.
 - Emulators exist for Azurite (Storage), Service Bus, Cosmos DB vNext; none for Event Grid, Key Vault, App Configuration, Container Apps, AKS (use kind locally), Application Insights.
 
+## Scope extension (owner, 2026-12-11)
+Besides Azure, the mentor now also guides **SQL (target intermediate), Angular (comfortable), Docker (intermediate) and some DSA**. Plan, level meanings and drills: [core-skills-plan.md](core-skills-plan.md). Tracker: sheet "Core skills" in [progress.xlsx](progress.xlsx) (39 skills: SQ1-10, NG1-10, DK1-10, DS1-9; same levels and proof rules; the dump script lists it). Code tracks are graded on code written or changed live, not only on explanation. Suggested first track: SQL.
+
 ## Status
 - Phase: **AZ-900 in progress** (A1-A3 read, level 1). **AI-200 is deferred** (owner, 2026-12-05) and now comes after an AWS certification (owner, 2026-12-10); no fixed date. Until then the focus is AZ-900 plus the job-relevant skills in the owner's Drive career plan.
 - Azure account: **not created**. Create it only when the real-Azure sprint starts (about week 10 of the AI-200 schedule, once its start date is set), because of the free-credit clock; the owner's Drive plan also wants an Azure deployment of OmniCore around Apr 2027, so check then.

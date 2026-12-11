@@ -48,7 +48,7 @@ def skills(ws):
 
 print("# Progress report (generated, paste the tables into HANDOFF.md)\n")
 queue = []
-for name in ("AI-200", "AZ-900"):
+for name in ("AI-200", "AZ-900", "Core skills"):
     rows, q = skills(wb[name]); queue += [f"[{name}] {x}" for x in q]
     print(f"## {name} (effective levels)\n| ID | Skill | Claimed | Verdict | Effective | Flag |\n|---|---|---|---|---|---|")
     for sid, sk, c, vd, e, fl in rows:

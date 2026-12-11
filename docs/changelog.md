@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-11: core skills track (SQL, Angular, Docker, DSA)
+- docs: `docs/learning/core-skills-plan.md` (39 skills, level meanings, OmniCore drills), "Core skills" sheet in `progress.xlsx` (recalculated, 0 errors; never opened in real Excel), `progress_dump.py` reads it, HANDOFF/ASSIGNMENTS/README/CLAUDE.md updated. Docs only, no build.
+
 ## 2026-12-11: practical experience before SAA and AI-200
 - Owner asked around: junior roles rarely go deep on SAA or AI certs; hands-on experience counts more. AZ-900 stays; SAA-C03 and AI-200 become optional and later. HANDOFF, overview, AWS and AI-200 plans updated.
 
