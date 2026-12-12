@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-12: mentor bar
+- docs: unbiased "~2-year developer" grading bar added to core-skills-plan, HANDOFF and CLAUDE.md. Docs only.
+
 ## 2026-12-11: core skills track (SQL, Angular, Docker, DSA)
 - docs: `docs/learning/core-skills-plan.md` (39 skills, level meanings, OmniCore drills), "Core skills" sheet in `progress.xlsx` (recalculated, 0 errors; never opened in real Excel), `progress_dump.py` reads it, HANDOFF/ASSIGNMENTS/README/CLAUDE.md updated. Docs only, no build.
 

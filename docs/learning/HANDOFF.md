@@ -50,6 +50,9 @@ Read from the code up to `ddee157` (the owner's own commits; Docker excluded on 
 - Exam details not yet verified on the official page: duration (about 120 min), passing score (700/1000), price, whether code questions can use C#.
 - Emulators exist for Azurite (Storage), Service Bus, Cosmos DB vNext; none for Event Grid, Key Vault, App Configuration, Container Apps, AKS (use kind locally), Application Insights.
 
+## Mentor bar (owner, 2026-12-12)
+Unbiased grading against a ~2-year-developer bar, not against the owner's progress; details in [core-skills-plan.md](core-skills-plan.md#the-bar-owner-2026-12-12). Real cloud experience through free trials/emulators with logged cleanup replaces cert chasing.
+
 ## Scope extension (owner, 2026-12-11)
 Besides Azure, the mentor now also guides **SQL (target intermediate), Angular (comfortable), Docker (intermediate) and some DSA**. Plan, level meanings and drills: [core-skills-plan.md](core-skills-plan.md). Tracker: sheet "Core skills" in [progress.xlsx](progress.xlsx) (39 skills: SQ1-10, NG1-10, DK1-10, DS1-9; same levels and proof rules; the dump script lists it). Code tracks are graded on code written or changed live, not only on explanation. Suggested first track: SQL.
 
