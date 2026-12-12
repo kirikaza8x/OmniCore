@@ -20,6 +20,10 @@ Learning path 2, "Describe Azure architecture and services" (areas A4-A7). Find 
 ## 4. Optional starter: SQL (new track, 2026-12-11)
 No deadline, and the notes in 1 stay first. When you have a 10-20 minute slot: open [core-skills-plan.md](core-skills-plan.md), try the SQ1 and SQ2 drills on the compose Postgres, and put what you ran (query + output) in `docs/learning/notes/sql-sq1-sq2.md`. The mentor grills it next session.
 
+## 5. SQL practice set and DSA of the day (2026-12-12)
+- SQL: [labs/sql/README.md](labs/sql/README.md) (seed, 37 questions, answer key you do NOT open early). Do Q1-Q6 first. Notes file: `docs/learning/notes/sql-practice.md`. Supersedes the SQ1/SQ2 starter in 4.
+- DSA today: [labs/dsa/2026-12-12.md](labs/dsa/2026-12-12.md). Minimum for a short day: problems 1 and 2.
+
 ## Decisions made
 - 2026-12-12: order SQL, then Docker, then Angular; DSA weekly; AZ-900 as the cert plus. SQL and Docker must be solid for the target role first.
 - 2026-12-11: mentor scope extended to SQL (intermediate), Angular (comfortable), Docker (intermediate), some DSA. See core-skills-plan.md.
