@@ -6,6 +6,7 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
 ## 2026-12-12: mentor bar
+- docs: learning order fixed as SQL, Docker, Angular (+DSA weekly, AZ-900 as plus).
 - docs: unbiased "~2-year developer" grading bar added to core-skills-plan, HANDOFF and CLAUDE.md. Docs only.
 
 ## 2026-12-11: core skills track (SQL, Angular, Docker, DSA)

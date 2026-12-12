@@ -21,5 +21,6 @@ Learning path 2, "Describe Azure architecture and services" (areas A4-A7). Find 
 No deadline, and the notes in 1 stay first. When you have a 10-20 minute slot: open [core-skills-plan.md](core-skills-plan.md), try the SQ1 and SQ2 drills on the compose Postgres, and put what you ran (query + output) in `docs/learning/notes/sql-sq1-sq2.md`. The mentor grills it next session.
 
 ## Decisions made
+- 2026-12-12: order SQL, then Docker, then Angular; DSA weekly; AZ-900 as the cert plus. SQL and Docker must be solid for the target role first.
 - 2026-12-11: mentor scope extended to SQL (intermediate), Angular (comfortable), Docker (intermediate), some DSA. See core-skills-plan.md.
 - 2026-12-06: AZ-900 **exam**, target about Feb 2027 (flexible). Book only after three practice assessments at 85% or more, logged with proof in the Practice sheet of progress.xlsx. Check price and passing score on the official page / Pearson VUE before booking.

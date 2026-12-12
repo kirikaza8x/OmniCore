@@ -80,8 +80,9 @@ Levels (same scale everywhere): 0 not started, 1 read/watched, 2 can explain it 
 | DS8 | Graphs: BFS/DFS, grid problems | 5 problems |
 | DS9 | Heap/priority queue, intro to dynamic programming | 4 problems |
 
-## Suggested order (flexible)
-SQL first (self-rated weakest, biggest interview payoff: SQ1-SQ5, then SQ7-SQ8 on the 100k row table), Docker next (DK2, DK3, DK6), Angular alongside your normal feature work, DSA in small weekly slices. AZ-900 notes (A1-A3) stay due on the weekend; they come first if there is a clash.
+## Order (owner agreed, 2026-12-12)
+1. **SQL** to a solid level (SQ1-SQ5, then SQ7-SQ8 on the 100k row table). 2. **Docker** (DK2, DK3, DK6 first). 3. **Angular** after that. DSA runs alongside in small weekly slices. **AZ-900** is the cert plus, not the main goal.
+Priority: SQL and Docker must be comfortable for a .NET junior role before the rest. "Comfortable" is judged by the mentor against the bar above, not self-rated. A1-A3 notes still come first if there is a clash.
 
 ## Mentor mode for these tracks
 Same loop: cold recall, one chunk, one drill, three lines in your own words, then the grill (include a trap). For code tracks the mentor asks you to write or change code live, not only to explain. Corrections end with a doc pointer (official docs page name; never an invented URL).
