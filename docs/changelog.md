@@ -6,6 +6,7 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
 ## 2026-12-12: mentor bar
+- docs/infra: dev seed data for the Auth and User databases (`infra/docker/seed/`: auth.sql, user.sql, README; 20k accounts, tokens, audit rows, tenants). Written from the EF model snapshots, **unbuilt and untested** (no Postgres/.NET in the sandbox). Dev only; seeded accounts cannot log in.
 - docs: SQL practice set (`docs/learning/labs/sql/`: seed.sql, 37 questions, mentor answer key; untested, no Postgres in the sandbox) and first DSA list (`labs/dsa/`). Docs only.
 - docs: learning order fixed as SQL, Docker, Angular (+DSA weekly, AZ-900 as plus).
 - docs: unbiased "~2-year developer" grading bar added to core-skills-plan, HANDOFF and CLAUDE.md. Docs only.

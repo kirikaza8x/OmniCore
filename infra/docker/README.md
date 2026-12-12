@@ -13,6 +13,7 @@ Compose files for OmniCore. Settings come from `.env` (copy `.env.example`, repl
 | `docker-compose.web.yml` | the Next.js web client `web` (profile `web`; source in `frontend/web`; Angular gets its own file with plan 0009 step 5) |
 | `docker-compose.aws.yml` | optional AWS emulator (profile `aws` = the official AWS Emulator, built locally; `aws-localstack` = LocalStack) |
 | `docker-compose.azure.yml` | optional Azure Storage emulator (profile `azure` = Azurite: Blob 10000, Queue 10001, Table 10002) |
+| `seed/` | dev-only SQL seed data for the Auth and User databases, see [seed/README.md](seed/README.md) (untested) |
 | `docker-compose.prod.yml` | override: Production, Swagger off, requires `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGIN`, data-store ports closed |
 | `docker-compose.cloud-sim.yml` | override: simulated cloud, see [CLOUD-SIM.md](CLOUD-SIM.md) |
 
