@@ -1,6 +1,6 @@
 # Job watch routine
 
-Purpose: see which of the 18 target companies are hiring, what skills they ask for, and steer the learning plan from that. Trigger: the owner says **"update jobs"** (any model). No scheduled run exists (not included in the owner's plan); do it when asked, roughly every 1-2 weeks, more often from May 2027.
+Purpose: see which of the 18 target companies are hiring, what skills they ask for, and steer the learning plan from that. Trigger: the owner says **"update jobs"** (any model). No scheduled run exists (not included in the owner's plan) and the owner does not want a fixed routine: do it only when asked (he may ask daily or rarely).
 
 Where the data lives: Google Sheet **MNC_FDI_DotNet_Career_Plan_LIVE (Job Watch)** in the owner's Drive (tab "Job Watch"; the owner's original plan sheet and the earlier `..._detailed.xlsx` are not edited by the Drive connector). Company details, interview notes and sources are in the older tabs "Target Companies", "Open Roles (seen)", "Sources". Employment and contract details stay out of this public repo.
 
