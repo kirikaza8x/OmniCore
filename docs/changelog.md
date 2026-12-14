@@ -5,6 +5,9 @@ it moved here on 2026-12-02 so `CLAUDE.md` stays a short map. Add one line per m
 [process/workflow.md](process/workflow.md)). Statuses reflect what was reported at the time: "CI green" means a
 completed successful run was seen or reported; "unbuilt" means no build had run.
 
+## 2026-12-14: job watch
+- docs: `docs/learning/job-watch.md` (routine "update jobs", Drive sheet "MNC_FDI_DotNet_Career_Plan_LIVE (Job Watch)", first run logged). Docs only.
+
 ## 2026-12-12: mentor bar
 - docs/infra: dev seed data for the Auth and User databases (`infra/docker/seed/`: auth.sql, user.sql, README; 20k accounts, tokens, audit rows, tenants). Written from the EF model snapshots, **unbuilt and untested** (no Postgres/.NET in the sandbox). Dev only; seeded accounts cannot log in.
 - docs: SQL practice set (`docs/learning/labs/sql/`: seed.sql, 37 questions, mentor answer key; untested, no Postgres in the sandbox) and first DSA list (`labs/dsa/`). Docs only.
